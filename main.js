@@ -25,7 +25,20 @@ function card(v, tall) {
 $("trailer").append(card(TRAILER));
 VIDEOS.forEach(v => $("long").append(card(v)));
 SHORTS.forEach(v => $("shorts").append(card(v, true)));
-for (const [k, name] of [["youtube", "YouTube"], ["tiktok", "TikTok"], ["facebook", "Facebook"]]) if (/^https:\/\//.test(LINKS[k])) { const a = make("a", "", name); a.href = LINKS[k]; $("social").append(a); $("social").hidden = false; }
+/* Social links and email, shown in the header area, the Contact section and the footer */
+const PLACES = [["youtube", "YouTube", "Full videos and Shorts"], ["facebook", "Facebook", "Posts and Reels"], ["tiktok", "TikTok", "One idea at a time"], ["instagram", "Instagram", "Pictures and Reels"], ["email", "Email", "Ask a question or suggest a topic"]];
+for (const [k, name, why] of PLACES) {
+  const mail = k === "email", url = LINKS[k];
+  if (!(mail ? /^[^\s@]+@[^\s@]+$/ : /^https:\/\//).test(url || "")) continue;
+  const link = (cls, size, more) => {
+    const a = make("a", cls), i = make("img"); a.href = mail ? "mailto:" + url : url; if (!mail) { a.target = "_blank"; a.rel = "noopener"; }
+    i.src = `images/icons/go-${k}.svg`; i.alt = ""; i.width = i.height = size; a.append(i);
+    if (more) { const t = make("span", "say"); t.append(make("strong", "", name), make("span", "", mail ? "" : why)); if (mail) { const [u, d] = url.split("@"); t.lastChild.append(u, make("wbr"), "@" + d); } a.append(t); } else a.append(make("span", "", name));
+    return a;
+  };
+  if (!mail) { $("social").append(link("chip", 30)); $("social").hidden = false; }
+  $("links").append(link("place", 72, true)); $("foot").append(link("", 26));
+}
 
 /* Follow an attack */
 const NODES = { evil: [14, 20, "villain", "Attacker"], mia: [14, 74, "laptop", "Mia's laptop"], files: [50, 20, "database", "File server"], pay: [50, 74, "pay", "Payroll"], admin: [85, 20, "server", "Admin server"], back: [85, 74, "backup", "Backups"] };

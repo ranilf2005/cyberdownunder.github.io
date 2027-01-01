@@ -6,12 +6,14 @@
    2. Paste it between the quotes after "youtube" and save.
    A video with no code shows "Coming soon".
 
-   Fill in the links below when each page is live. Empty ones stay hidden. */
+   The social media links and email are below. An empty one stays hidden. */
 
 const LINKS = {
-  youtube: "",
-  tiktok: "",
-  facebook: ""
+  youtube: "https://www.youtube.com/@cyberdownundertech",
+  facebook: "https://www.facebook.com/CyberDownUnder/",
+  tiktok: "https://www.tiktok.com/@cyber.down.under",
+  instagram: "https://www.instagram.com/cyberdownunder.yt/",
+  email: "cyberdownunder.yt@gmail.com"
 };
 
 const TRAILER = { title: "Welcome to Cyber Down Under", image: "trailer", youtube: "" };
