@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible | Cyber Down Under</title>
+<meta name="description" content="A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.">
+<link rel="canonical" href="https://web.cyberdownunder.com/articles/cdfmc-automation-using-ansible/">
+<meta property="og:title" content="Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible">
+<meta property="og:description" content="A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.">
+<meta property="og:image" content="https://web.cyberdownunder.com/images/share.jpg">
+<meta property="og:url" content="https://web.cyberdownunder.com/articles/cdfmc-automation-using-ansible/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-04-29">
+<meta name="author" content="Ranil Fernando">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7556F2">
+<link rel="icon" href="../../images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../articles/articles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../images/logo.svg" alt="" width="44" height="44"><span>Cyber Down Under</span></a>
+  <nav aria-label="Main">
+    <a href="../../#attack">Attack map</a><a href="../../#videos">Videos</a><a href="../../articles/">Articles</a><a href="../../#today">Stay safe</a><a href="../../#about">About</a><a href="../../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+<header class="arthead orange"><div class="wrap arthead-in"><div><p class="meta"><a href="../">Articles</a> / Firewalls</p>
+<h1>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible</h1><p class="lede">A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.</p>
+<p class="by">By Ranil Fernando, <time datetime="2026-04-29">29 April 2026</time>. 7 min read.</p></div>
+<img src="../../images/icons/wall.svg" alt="" width="170" height="170"></div></header>
+<div class="wrap prose">
+<details class="toc"><summary>In this article</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#step-1--log-in-to-cisco-security-cloud">Step 1 — Log in to Cisco Security Cloud</a></li><li><a href="#step-2--generate-an-api-token">Step 2 — Generate an API Token</a></li><li><a href="#step-3--set-up-your-python-environment">Step 3 — Set Up Your Python Environment</a></li><li><a href="#step-4--install-ansible-and-the-cisco-fmc-collection">Step 4 — Install Ansible and the Cisco FMC Collection</a></li><li><a href="#step-5--export-your-api-token">Step 5 — Export Your API Token</a></li><li><a href="#step-6--test-base-connectivity">Step 6 — Test Base Connectivity</a></li><li><a href="#step-7--test-cdfmc-access-access-policy">Step 7 — Test cdFMC Access (Access Policy)</a></li><li><a href="#step-8--run-your-first-ansible-playbook">Step 8 — Run Your First Ansible Playbook</a></li><li><a href="#step-9--a-clean-minimal-project-layout">Step 9 — A Clean, Minimal Project Layout</a></li><li><a href="#whats-next">What&#x27;s Next</a></li><li><a href="#closing-thoughts">Closing Thoughts</a></li></ol></details>
+<blockquote>
+<p>From a fresh Cisco Security Cloud account to a working Ansible playbook that talks to your Cloud-Delivered Firewall Management Center.</p>
+</blockquote>
+<h2 id="introduction">Introduction</h2>
+<p>Cisco's <strong>Cloud-Delivered Firewall Management Center (cdFMC)</strong> brings the familiar FMC management experience to the cloud — no on-prem appliance, no manual upgrades, and a clean REST API surface that's perfect for automation.</p>
+<p>In this post, I'll walk through exactly how I set up cdFMC API access from scratch, validated connectivity with <code>curl</code>, and then wired the same workflow into Ansible using the <code>cisco.fmcansible</code> collection. By the end, you'll have a minimal but production-style project layout you can build on.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before you start, make sure you have:</p>
+<ul>
+<li>A Cisco <strong>Security Cloud (SSC)</strong> account with access to your firewall tenant.</li>
+<li>Python 3.9+ installed on your workstation or jump host.</li>
+<li>Basic familiarity with <code>curl</code>, virtual environments, and Ansible playbooks.</li>
+<li>At least one device (FTD / FMC) onboarded to your cdFMC tenant.</li>
+</ul>
+<h2 id="step-1--log-in-to-cisco-security-cloud">Step 1 — Log in to Cisco Security Cloud</h2>
+<p>Log in to your Cisco SSC account at <a target="_blank" rel="noopener" href="https://security.cisco.com/"><span>https://security.cisco.com/</span></a>, then select your organization tenant and choose <strong>Firewall</strong>.</p>
+<h2 id="step-2--generate-an-api-token">Step 2 — Generate an API Token</h2>
+<p>The cdFMC REST API uses a long-lived <strong>bearer token</strong> instead of username/password authentication. Cisco's official guide is here:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.manage.security.cisco.com/t-generatean-api-token.html#!c-api-tokens.html">Generate an API Token</a></li>
+</ul>
+<p>To generate one:</p>
+<ol type="1">
+<li>Navigate to <strong>Settings → User Management</strong> (or <strong>Administration → API User Management</strong>, depending on your workflow).</li>
+<li>Under the desired account, select <strong>Generate API Token</strong>.</li>
+<li><strong>Copy and securely store the token</strong> — you won't be able to view it again.</li>
+</ol>
+<p>This token must be included in the <code>Authorization</code> header of every REST API call.</p>
+<h3 id="best-practices">Best practices</h3>
+<ul>
+<li>Use <strong>separate accounts</strong> for API and UI access. Don't reuse the same credentials.</li>
+<li>Assign <strong>only the privileges the API user needs</strong> — least privilege wins.</li>
+<li><strong>Validate and sanitize</strong> every JSON payload returned by the server before acting on it.</li>
+<li>Treat the token like a password: store it in a secret manager or <code>.env</code> file, never in source control.</li>
+</ul>
+<h3 id="reference-connecting-with-a-client">Reference: Connecting with a client</h3>
+<p>Cisco's quick-start guide for the REST API client is worth bookmarking:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.cisco.com/c/en/us/td/docs/security/cdo/cloud-delivered-firewall-management-center-in-cdo/API/cloud_delivered_firewall_management_center_rest_api_quick_start_guide/Connecting_With_A_Client.html">cdFMC REST API Quick Start — Connecting With A Client</a></li>
+</ul>
+<p>A minimal call looks like this:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">curl</span> <span class="st">&#39;https://&lt;cdfmc-server&gt;:&lt;port&gt;/api/fmc_config/v1/domain/&lt;domainUUID&gt;/object/hosts&#39;</span> <span class="dt">\</span></span>
+<span id="cb1-2">  <span class="at">--header</span> <span class="st">&#39;Authorization: Bearer &lt;api_token&gt;&#39;</span></span></code></pre></div>
+<h2 id="step-3--set-up-your-python-environment">Step 3 — Set Up Your Python Environment</h2>
+<p>Create a Python virtual environment for the project so dependencies stay isolated.</p>
+<p><strong>Linux / macOS</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="ex">python3</span> <span class="at">-m</span> venv venv</span>
+<span id="cb2-2"><span class="bu">source</span> venv/bin/activate</span></code></pre></div>
+<p><strong>Windows</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1">python <span class="op">-</span>m venv venv</span>
+<span id="cb3-2">venv\Scripts\activate</span></code></pre></div>
+<p>Then install the Python packages we'll use:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="ex">pip</span> install requests python-dotenv pandas openpyxl</span></code></pre></div>
+<p>What each one is for:</p>
+<ul>
+<li><strong>requests</strong> — making REST API calls.</li>
+<li><strong>python-dotenv</strong> — loading credentials from a local <code>.env</code> file.</li>
+<li><strong>pandas</strong> / <strong>openpyxl</strong> — reading CSV/Excel input (handy for bulk object or rule creation).</li>
+</ul>
+<h2 id="step-4--install-ansible-and-the-cisco-fmc-collection">Step 4 — Install Ansible and the Cisco FMC Collection</h2>
+<p>Install Ansible and the Cisco FMC Ansible collection:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="ex">pip</span> install ansible</span>
+<span id="cb5-2"><span class="ex">ansible-galaxy</span> collection install cisco.fmcansible</span></code></pre></div>
+<p>The <code>cisco.fmcansible</code> collection ships the <code>fmc_configuration</code> module, which wraps the FMC REST API for managing policies, devices, objects, and more.</p>
+<h2 id="step-5--export-your-api-token">Step 5 — Export Your API Token</h2>
+<p>Export the API token as an environment variable so playbooks and <code>curl</code> commands can read it:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="bu">export</span> <span class="va">CDFMC_API_TOKEN</span><span class="op">=</span><span class="st">&#39;&lt;YOUR_NEW_API_USER_TOKEN&gt;&#39;</span></span></code></pre></div>
+<blockquote>
+<p><strong>Heads up:</strong> Never commit your real token to git. The example below is a redacted token used purely for shape illustration.</p>
+</blockquote>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="bu">export</span> <span class="va">CDFMC_API_TOKEN</span><span class="op">=</span><span class="st">&#39;Paste your API token here&#39;</span></span></code></pre></div>
+<p>Confirm it's set:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><span class="bu">echo</span> <span class="va">$CDFMC_API_TOKEN</span></span></code></pre></div>
+<h2 id="step-6--test-base-connectivity">Step 6 — Test Base Connectivity</h2>
+<p>Now test that the token works end-to-end by listing your inventory:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><span class="ex">curl</span> <span class="at">-sk</span> <span class="at">-X</span> GET <span class="dt">\</span></span>
+<span id="cb9-2">  <span class="st">&quot;https://api.apj.security.cisco.com/firewall/v1/inventory/devices&quot;</span> <span class="dt">\</span></span>
+<span id="cb9-3">  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$CDFMC_API_TOKEN</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb9-4">  <span class="at">-H</span> <span class="st">&quot;Accept: application/json&quot;</span></span></code></pre></div>
+<p>Expected shape:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb10-1"><span class="fu">{</span></span>
+<span id="cb10-2">  <span class="dt">&quot;items&quot;</span><span class="fu">:</span> <span class="ot">[</span> <span class="ot">]</span></span>
+<span id="cb10-3"><span class="fu">}</span></span></code></pre></div>
+<ul>
+<li>If this <strong>fails</strong> → it's a token or permissions issue.</li>
+<li>If this <strong>works</strong> → you're good to keep going.</li>
+</ul>
+<h3 id="what-to-extract-from-the-response">What to extract from the response</h3>
+<p>From the JSON above, capture these IDs — you'll reuse them everywhere:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>domain_uuid</code></td>
+<td><code>enter domain ID</code></td>
+</tr>
+<tr class="even">
+<td><code>device_record_uuid</code></td>
+<td><code>enter device ID</code></td>
+</tr>
+<tr class="odd">
+<td><code>current_access_policy_id</code></td>
+<td><code>enter policy ID</code></td>
+</tr>
+<tr class="even">
+<td><code>base_url</code></td>
+<td><code>entr your base URL</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Your <code>base_url</code> will differ by region (e.g., <code>apj</code>, <code>eu</code>, <code>us</code>). Use the one returned by your tenant.</p>
+</blockquote>
+<h2 id="step-7--test-cdfmc-access-access-policy">Step 7 — Test cdFMC Access (Access Policy)</h2>
+<p>Now query the actual access policy through the cdFMC API:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="ex">curl</span> <span class="at">-sk</span> <span class="at">-X</span> GET <span class="dt">\</span></span>
+<span id="cb11-2">  <span class="st">&quot;https://api.apj.security.cisco.com/firewall/v1/cdfmc/api/fmc_config/v1/domain/e276abec-e0f2-11e3-8169-6d9ed49b625f/policy/accesspolicies/&lt;access-policy-id&gt;&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-3">  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$CDFMC_API_TOKEN</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-4">  <span class="at">-H</span> <span class="st">&quot;Accept: application/json&quot;</span> <span class="kw">|</span> <span class="ex">jq</span></span></code></pre></div>
+<p>Trimmed response:</p>
+<p>If you get back a JSON object with your policy <code>name</code> and <code>id</code>, the cdFMC REST surface is fully reachable with your token.</p>
+<h2 id="step-8--run-your-first-ansible-playbook">Step 8 — Run Your First Ansible Playbook</h2>
+<p>Time to drive the same API from Ansible. Run the connectivity-validation playbook:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><span class="ex">ansible-playbook</span> <span class="at">-i</span> inventory.yml playbooks/00_validate_connectivity.yml</span></code></pre></div>
+<p>Expected output:</p>
+<pre class="text"><code>PLAY [Validate cdFMC API connectivity] *****************************************
+
+TASK [Fail if token is not set] ************************************************
+skipping: [localhost]
+
+TASK [Check deployable devices] ************************************************
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+ok: [localhost] =&gt; {
+    &quot;result.json&quot;: {
+        &quot;items&quot;: [
+            {
+                &quot;id&quot;: &quot;XXX......&quot;,
+                &quot;name&quot;: &quot;host IP&quot;,
+                &quot;type&quot;: &quot;DeployableDevice&quot;,
+                &quot;version&quot;: &quot;1777010234276&quot;
+            }
+        ],
+        &quot;paging&quot;: { &quot;count&quot;: 1, &quot;limit&quot;: 25, &quot;offset&quot;: 0, &quot;pages&quot;: 1 }
+    }
+}
+
+PLAY RECAP *********************************************************************
+localhost : ok=2  changed=0  unreachable=0  failed=0  skipped=1  rescued=0  ignored=0</code></pre>
+<p>At this point your <strong>inventory check, access-policy fetch, and Ansible run</strong> all succeed, which means:</p>
+<ul>
+<li>✅ <code>https://api.apj.security.cisco.com/firewall</code> is the right base URL.</li>
+<li>✅ <code>Authorization: Bearer $CDFMC_API_TOKEN</code> is the right auth header.</li>
+<li>✅ Ansible can speak to cdFMC end-to-end.</li>
+</ul>
+<h2 id="step-9--a-clean-minimal-project-layout">Step 9 — A Clean, Minimal Project Layout</h2>
+<p>Here's the layout I settled on for the simple project: Create the directories:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><span class="fu">mkdir</span> <span class="at">-p</span> simple_cdfmc_ansible/group_vars</span>
+<span id="cb14-2"><span class="fu">mkdir</span> <span class="at">-p</span> simple_cdfmc_ansible/playbooks</span>
+<span id="cb14-3"><span class="bu">cd</span> simple_cdfmc_ansible</span></code></pre></div>
+<h3 id="inventoryyml"><code>inventory.yml</code></h3>
+<div class="sourceCode" id="cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb15-1"><span class="fu">all</span><span class="kw">:</span></span>
+<span id="cb15-2"><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span></span>
+<span id="cb15-3"><span class="at">    </span><span class="fu">localhost</span><span class="kw">:</span></span>
+<span id="cb15-4"><span class="at">      </span><span class="fu">ansible_connection</span><span class="kw">:</span><span class="at"> local</span></span></code></pre></div>
+<h3 id="group_varsallyml"><code>group_vars/all.yml</code></h3>
+<p>Drop in your own tenant's IDs. You can grab them from the API responses above, or from the cdFMC <strong>API Explorer</strong>:</p>
+<p>API Explorer URL (yours will differ): <code>https://&lt;your-tenant&gt;.app.apj.cdo.cisco.com/api/api-explorer/</code></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb16-1"><span class="pp">---</span></span>
+<span id="cb16-2"><span class="fu">base_url</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;https://api.apj.security.cisco.com/firewall&quot;</span></span>
+<span id="cb16-3"><span class="fu">domain_uuid</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;our ID&quot;</span></span>
+<span id="cb16-4"><span class="fu">access_policy_id</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;your ID&quot;</span></span>
+<span id="cb16-5"><span class="fu">cdfmc_api_token</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ lookup(&#39;env&#39;, &#39;CDFMC_API_TOKEN&#39;) }}&quot;</span></span>
+<span id="cb16-6"></span>
+<span id="cb16-7"><span class="fu">src_ip</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enter host IP&quot;</span></span>
+<span id="cb16-8"><span class="fu">src_object_name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enter host name&quot;</span></span>
+<span id="cb16-9"><span class="fu">rule_name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;enter ACL rule name&quot;</span></span>
+<span id="cb16-10"></span>
+<span id="cb16-11"><span class="fu">common_headers</span><span class="kw">:</span></span>
+<span id="cb16-12"><span class="at">  </span><span class="fu">Accept</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;application/json&quot;</span></span>
+<span id="cb16-13"><span class="at">  </span><span class="fu">Content-Type</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;application/json&quot;</span></span>
+<span id="cb16-14"><span class="at">  </span><span class="fu">Authorization</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Bearer {{ cdfmc_api_token }}&quot;</span></span></code></pre></div>
+<h3 id="playbooks00_testyml--verify-the-token-from-ansible"><code>playbooks/00_test.yml</code> — verify the token from Ansible</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb17-1"><span class="pp">---</span></span>
+<span id="cb17-2"><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Test cdFMC API token</span></span>
+<span id="cb17-3"><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span><span class="at"> localhost</span></span>
+<span id="cb17-4"><span class="at">  </span><span class="fu">gather_facts</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb17-5"><span class="at">  </span><span class="fu">vars_files</span><span class="kw">:</span></span>
+<span id="cb17-6"><span class="at">    </span><span class="kw">-</span><span class="at"> ../group_vars/all.yml</span></span>
+<span id="cb17-7"><span class="at">  </span><span class="fu">tasks</span><span class="kw">:</span></span>
+<span id="cb17-8"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Get access policy</span></span>
+<span id="cb17-9"><span class="at">      </span><span class="fu">uri</span><span class="kw">:</span></span>
+<span id="cb17-10"><span class="at">        </span><span class="fu">url</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ base_url }}/v1/cdfmc/api/fmc_config/v1/domain/{{ domain_uuid }}/policy/accesspolicies/{{ access_policy_id }}&quot;</span></span>
+<span id="cb17-11"><span class="at">        </span><span class="fu">method</span><span class="kw">:</span><span class="at"> GET</span></span>
+<span id="cb17-12"><span class="at">        </span><span class="fu">headers</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ common_headers }}&quot;</span></span>
+<span id="cb17-13"><span class="at">        </span><span class="fu">return_content</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb17-14"><span class="at">        </span><span class="fu">status_code</span><span class="kw">:</span><span class="at"> </span><span class="dv">200</span></span>
+<span id="cb17-15"><span class="at">      </span><span class="fu">register</span><span class="kw">:</span><span class="at"> result</span></span>
+<span id="cb17-16"></span>
+<span id="cb17-17"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Show policy name</span></span>
+<span id="cb17-18"><span class="at">      </span><span class="fu">debug</span><span class="kw">:</span></span>
+<span id="cb17-19"><span class="at">        </span><span class="fu">msg</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Connected successfully. Policy name is {{ result.json.name }}&quot;</span></span></code></pre></div>
+<p>Run it:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><span class="ex">ansible-playbook</span> <span class="at">-i</span> inventory.yml playbooks/00_test.yml</span></code></pre></div>
+<p>If you see <code>Connected successfully. Policy name is policy_192.168.78.30</code> (or whatever your policy is called), you're ready to start building real automation on top of this base.</p>
+<h2 id="whats-next">What's Next</h2>
+<p>With this foundation in place, the natural next steps are:</p>
+<ul>
+<li>Create <strong>network/host objects</strong> from a CSV via Ansible.</li>
+<li>Add or modify <strong>access rules</strong> in your policy programmatically.</li>
+<li>Trigger <strong>deployments</strong> to managed FTDs after changes.</li>
+<li>Wire the playbooks into a <strong>CI/CD pipeline</strong> with GitOps-style approvals.</li>
+</ul>
+<p>I'll cover each of those in follow-up posts.</p>
+<h2 id="closing-thoughts">Closing Thoughts</h2>
+<p>cdFMC removes a lot of the operational friction of running an on-prem FMC, and its REST API plus the <code>cisco.fmcansible</code> collection make it a great target for automation. The hardest part — as always — isn't the code. It's getting the <strong>auth, IDs, and base URL</strong> right the first time. Once you have those nailed down, everything else is just composing API calls into idempotent Ansible tasks.</p>
+<p>If you found this useful, stay tuned for the next post where I'll automate object and access-rule lifecycle management end-to-end.</p>
+
+<p class="note">For education only. Always get permission before you test any system. The views are my own. First published on <a href="https://blog.ranilfernando.com/posts/cdfmc_automation_using_ansible/">blog.ranilfernando.com</a>.</p>
+</div></article>
+<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/secure-firewall-snortml/"><span class="band orange"><img src="../../images/icons/lens.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">11 February 2026, 7 min read</span><h3>Testing Cisco Secure Firewall SnortML: ML-Based SQL &amp; Command Injection Detection</h3><span class="sum">An end-to-end lab guide for validating the SnortML (GID 411) machine-learning inspector on Cisco Secure Firewall — from FMC policy configuration to firing real SQL and command injection payloads from Kali.</span></span></a><a class="card art" href="../../articles/secure-firewall-fmc-rest-api-ips/"><span class="band orange"><img src="../../images/icons/shield.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">2 August 2025, 16 min read</span><h3>Cisco Secure Firewall Automation: FMC REST API for IPS (Beginner Lab)</h3><span class="sum">A brand-new, beginner-friendly lab for automating Cisco Secure Firewall IPS via the FMC REST API — auth, domains, intrusion policies, intrusion rules, alert destinations, and the Snort2 vs Snort3 limitations you need to know about.</span></span></a><a class="card art" href="../../articles/secure-firewall-terraform-automation/"><span class="band orange"><img src="../../images/icons/cloud.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">16 May 2025, 6 min read</span><h3>Cisco Secure Firewall Automation: Terraform Setup and Validation</h3><span class="sum">A beginner-friendly Terraform starter for Cisco Secure Firewall Management Center (FMC) — install, init, validate, and plan against the FMC provider before you ever touch a real resource.</span></span></a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="../../images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span><nav aria-label="More"><a href="../../articles/">All articles</a><a href="../../#videos">Videos</a><a href="../../#contact">Follow and contact</a></nav></div></footer>
+<script src="../../articles/articles.js"></script>
+</body>
+</html>

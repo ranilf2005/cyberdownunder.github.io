@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI/LLM-Driven Network Automation with Natural Language (Deep Dive) | Cyber Down Under</title>
+<meta name="description" content="From Copilot chat to real Cisco devices using MCP, pyATS, and CML — a practical architecture and lab guide.">
+<link rel="canonical" href="https://web.cyberdownunder.com/articles/ai-llm-network-automation-deep-dive/">
+<meta property="og:title" content="AI/LLM-Driven Network Automation with Natural Language (Deep Dive)">
+<meta property="og:description" content="From Copilot chat to real Cisco devices using MCP, pyATS, and CML — a practical architecture and lab guide.">
+<meta property="og:image" content="https://web.cyberdownunder.com/images/share.jpg">
+<meta property="og:url" content="https://web.cyberdownunder.com/articles/ai-llm-network-automation-deep-dive/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-11-27">
+<meta name="author" content="Ranil Fernando">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7556F2">
+<link rel="icon" href="../../images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../articles/articles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../images/logo.svg" alt="" width="44" height="44"><span>Cyber Down Under</span></a>
+  <nav aria-label="Main">
+    <a href="../../#attack">Attack map</a><a href="../../#videos">Videos</a><a href="../../articles/">Articles</a><a href="../../#today">Stay safe</a><a href="../../#about">About</a><a href="../../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+<header class="arthead sky"><div class="wrap arthead-in"><div><p class="meta"><a href="../">Articles</a> / AI and automation</p>
+<h1>AI/LLM-Driven Network Automation with Natural Language (Deep Dive)</h1><p class="lede">From Copilot chat to real Cisco devices using MCP, pyATS, and CML — a practical architecture and lab guide.</p>
+<p class="by">By Ranil Fernando, <time datetime="2025-11-27">27 November 2025</time>. 12 min read.</p></div>
+<img src="../../images/icons/atom.svg" alt="" width="170" height="170"></div></header>
+<div class="wrap prose">
+<details class="toc"><summary>In this article</summary><ol><li><a href="#introduction-the-old-way-vs-the-new-way">Introduction: The Old Way vs. The New Way</a></li><li><a href="#1-your-new-command-line-is-a-conversation">1. Your New Command Line is a Conversation</a></li><li><a href="#2-the-secret-sauce-its-not-magic-its-a-protocol">2. The Secret Sauce: It&#x27;s Not Magic, It&#x27;s a Protocol</a></li><li><a href="#3-ai-doesnt-replace-your-tools--it-unleashes-them">3. AI Doesn&#x27;t Replace Your Tools — It Unleashes Them</a></li><li><a href="#4-this-blueprint-makes-automation-accessible-to-everyone">4. This Blueprint Makes Automation Accessible to Everyone</a></li><li><a href="#conclusion-what-will-you-ask-your-network">Conclusion: What Will You Ask Your Network?</a></li><li><a href="#lab-guide-build-it-yourself">Lab Guide: Build It Yourself</a></li><li><a href="#0-target-architecture-simple--reliable">0) Target Architecture (Simple + Reliable)</a></li><li><a href="#1-ubuntu-prerequisites-do-this-first">1) Ubuntu Prerequisites (Do This First)</a></li><li><a href="#2-install--configure-pyats-on-ubuntu-clean--repeatable">2) Install &amp; Configure pyATS on Ubuntu (Clean + Repeatable)</a></li><li><a href="#3-create-your-pyats-testbed-for-iosv-0">3) Create Your pyATS Testbed for iosv-0</a></li><li><a href="#4-quick-pyats-connectivity-test-no-mcp-yet">4) Quick pyATS Connectivity Test (No MCP Yet)</a></li><li><a href="#5-build-your-mcp-server-the-bridge-copilot-will-use">5) Build Your MCP Server (the &quot;Bridge&quot; Copilot Will Use)</a></li><li><a href="#6-configure-vs-code-to-load-your-mcp-server">6) Configure VS Code to Load Your MCP Server</a></li><li><a href="#7-how-to-use-copilot-chat-natural-language-examples">7) How to Use Copilot Chat (Natural Language Examples)</a></li><li><a href="#8-testing-checklist-end-to-end">8) Testing Checklist (End-to-End)</a></li><li><a href="#9-common-troubleshooting-the-ones-that-usually-hit-juniors">9) Common Troubleshooting (the Ones That Usually Hit Juniors)</a></li><li><a href="#10-what-you-should-build-next-once-this-works">10) What You Should Build Next (Once This Works)</a></li></ol></details>
+<blockquote>
+<p>From Copilot AI/LLM Chat to Real Cisco Devices Using VS Code, MCP, CML &amp; pyATS</p>
+</blockquote>
+<h2 id="introduction-the-old-way-vs-the-new-way">Introduction: The Old Way vs. The New Way</h2>
+<p>For decades, the command-line interface has been the unforgiving rite of passage for network engineers. We've all been there: staring at a blinking cursor, navigating steep learning curves, feeling the pressure to avoid a single typo that could trigger an outage. The traditional way is powerful, but it's also a significant source of cognitive load and a barrier for those early in their careers.</p>
+<p>But what if you could bypass the complex syntax and simply tell the network what you need? What if you could manage, configure, and troubleshoot your infrastructure just by having a conversation with an AI assistant, using plain English?</p>
+<p>This is no longer a "what if." We recently connected GitHub Copilot to a live network environment, and the results were more profound than we expected. This post breaks down the four most powerful revelations from that experiment — discoveries that point to a new blueprint for network operations.</p>
+<h2 id="1-your-new-command-line-is-a-conversation">1. Your New Command Line is a Conversation</h2>
+<p>The most immediate and transformative revelation is that the chat window has become the new CLI. Instead of memorizing exact commands and manually connecting to devices, engineers can now use simple, natural language prompts within a familiar tool like VS Code to execute network tasks.</p>
+<p>Consider the old way: SSH into a device, remember the precise command syntax, type it perfectly, and then parse the raw text output. The new way is a simple request. A prompt like <em>"Use the Cisco pyATS tools to run show and configuration commands in Cisco devices."</em> accomplishes the same goal with a single sentence. The AI, guided by the underlying system, handles the connection and execution, returning clean, readable output directly into the chat window.</p>
+<p>This is a revolutionary shift. It dramatically reduces cognitive load, allowing engineers to focus on the strategic problem they're solving, not the mechanics of a specific command. This conversational approach lowers the barrier to entry for junior team members, accelerates troubleshooting for seniors, and makes network interaction fundamentally more intuitive for everyone.</p>
+<p>But how can a simple chat prompt safely trigger a real network command? The answer isn't AI magic — it's a clever and robust architecture.</p>
+<h2 id="2-the-secret-sauce-its-not-magic-its-a-protocol">2. The Secret Sauce: It's Not Magic, It's a Protocol</h2>
+<p>The link between a conversational AI and live network hardware is forged by a critical communication layer: the <strong>Multi-context Protocol (MCP)</strong>. This protocol acts as the secure bridge that makes this entire interaction reliable and safe.</p>
+<p>Think of MCP as an AI's universal remote control. The AI assistant and VS Code act as the remote (the client). This remote doesn't need to know the complex internal workings of your TV (the network device); it just knows there are specific buttons on the remote (the "tools") that have been pre-approved for it to press. An MCP server running on a machine on your network exposes these "buttons" — like <code>show_command</code> or <code>health_check</code> — and the AI simply tells the server which one to push on the user's behalf.</p>
+<p>The true innovation isn't just the AI; it's the standardized communication protocol that allows the AI to safely discover and use pre-approved, real-world tools without being directly connected to the infrastructure.</p>
+<h2 id="3-ai-doesnt-replace-your-tools--it-unleashes-them">3. AI Doesn't Replace Your Tools — It Unleashes Them</h2>
+<p>A common fear is that AI will replace the powerful, battle-tested automation frameworks we rely on. Our experiment proved the opposite is true. This new model doesn't replace your tools; it unleashes their power by making them accessible to everyone.</p>
+<p>The strategic insight from this lab is the emergence of a reusable, three-layer architectural pattern for secure AI integration. The execution flow is clear and controlled:</p>
+<pre class="text"><code>Copilot Chat → Your MCP Server (Python) → pyATS/Unicon → SSH → CML Router</code></pre>
+<p>This architecture provides distinct layers of responsibility:</p>
+<ol type="1">
+<li><strong>The Interface Layer (Copilot):</strong> A conversational front-end that democratizes access and translates human intent into a structured request.</li>
+<li><strong>The Control Layer (MCP):</strong> A secure "API gateway" that acts as the critical control boundary. It receives requests from the AI and maps them only to a curated list of allowed functions.</li>
+<li><strong>The Execution Layer (pyATS):</strong> The robust, industry-proven engine that performs the actual network operations — connecting, executing commands, and parsing output.</li>
+</ol>
+<p>This pattern gives you the conversational ease of the "new way" without sacrificing the reliability of the "old way's" best tools. The AI is never given a raw shell. Instead, we build a safe vocabulary for it by exposing specific functions like <code>show_command</code>, <code>apply_config</code>, and even more abstract tasks like <code>health_check</code>. This last function is key; it allows an engineer to ask for a "basic health check," and the system can run a whole batch of pre-defined verification commands in the background. This is the first step toward true intent-based operations driven by natural language.</p>
+<h2 id="4-this-blueprint-makes-automation-accessible-to-everyone">4. This Blueprint Makes Automation Accessible to Everyone</h2>
+<p>This entire experiment was designed for a specific persona defined in our lab notes: a <em>"junior network and security engineer who doesn't have much software development experience."</em> The resulting blueprint achieves a profound goal: the <strong>democratization of network automation</strong>.</p>
+<p>This integrated stack — VS Code, Copilot, MCP, and pyATS — dramatically lowers the barrier to entry. Junior engineers can become productive on day one, contributing to network operations and building confidence without needing to be Python scripting experts. The strategic implication is that organizations can now onboard new talent faster and bridge the persistent skills gap between network engineering and software development.</p>
+<p>This is more than just a lab curiosity; it is a blueprint for a modern NetOps team. It empowers engineers by reducing the need for rote memorization, enables safer automation through a controlled execution model, and ultimately makes the entire organization more agile.</p>
+<h2 id="conclusion-what-will-you-ask-your-network">Conclusion: What Will You Ask Your Network?</h2>
+<p>The fusion of conversational AI, secure control protocols, and robust automation frameworks isn't just an incremental improvement — it represents a fundamental shift in how we interact with technology. This lab proves that network management can be conversational, inherently safe, and accessible to a broader range of engineers than ever before.</p>
+<p>This architectural pattern provides a critical blueprint not just for networking, but for any operational domain that still relies on a complex command-line interface, from cloud infrastructure to security platforms. We are at the beginning of a new paradigm where our primary interface to complex systems will be a conversation. The focus will shift from <em>how</em> to execute a task to <em>what</em> outcome we want to achieve.</p>
+<blockquote>
+<p>Now that you can simply ask, what's the first question you would ask your network?</p>
+</blockquote>
+<hr />
+<h2 id="lab-guide-build-it-yourself">Lab Guide: Build It Yourself</h2>
+<p>Below is a working, beginner-friendly blueprint to achieve what you want:</p>
+<ul>
+<li>VS Code + Copilot Chat (on Ubuntu 25.04, IP <code>192.168.30.50</code>)</li>
+<li>MCP server running locally on Ubuntu (so Copilot can call "tools")</li>
+<li>Tools will use pyATS/Genie/Unicon to connect to your CML router (<code>iosv-0</code> at <code>192.168.30.181</code>) over SSH</li>
+<li>You'll be able to ask Copilot in natural language like:
+<ul>
+<li><em>"Get show ip interface brief from iosv-0"</em></li>
+<li><em>"Configure hostname and save config"</em></li>
+</ul></li>
+</ul>
+<p>This approach matches how VS Code supports MCP servers (local stdio transport) and how MCP is intended to expose tool functions to the AI assistant.</p>
+<h2 id="0-target-architecture-simple--reliable">0) Target Architecture (Simple + Reliable)</h2>
+<pre class="text"><code>Copilot Chat (VS Code) → Your MCP Server (Python) → pyATS/Unicon → SSH → CML Router</code></pre>
+<p>VS Code MCP support is GA from VS Code 1.102+ and supports stdio transport for local servers.</p>
+<hr />
+<h2 id="1-ubuntu-prerequisites-do-this-first">1) Ubuntu Prerequisites (Do This First)</h2>
+<h3 id="11-install-base-packages">1.1 Install Base Packages</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="fu">sudo</span> apt update</span>
+<span id="cb3-2"><span class="fu">sudo</span> apt install <span class="at">-y</span> python3 python3-venv python3-pip openssh-client git</span></code></pre></div>
+<h3 id="12-verify-you-can-ssh-to-the-router">1.2 Verify You Can SSH to the Router</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="fu">ssh</span> cisco@192.168.30.181</span></code></pre></div>
+<h3 id="13-use-ssh-keys-recommended">1.3 Use SSH Keys (Recommended)</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-C</span> <span class="st">&quot;pyats-lab&quot;</span></span>
+<span id="cb5-2"><span class="ex">ssh-copy-id</span> cisco@192.168.30.181</span></code></pre></div>
+<p>Test passwordless login:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="fu">ssh</span> cisco@192.168.30.181</span></code></pre></div>
+<hr />
+<h2 id="2-install--configure-pyats-on-ubuntu-clean--repeatable">2) Install &amp; Configure pyATS on Ubuntu (Clean + Repeatable)</h2>
+<p>Cisco's public docs show you can install via pip, and recommend <code>pyats[library]</code> (Genie) or <code>pyats[full]</code>.</p>
+<h3 id="21-create-a-workspace">2.1 Create a Workspace</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="fu">mkdir</span> <span class="at">-p</span> ~/lab/pyats-mcp <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/lab/pyats-mcp</span></code></pre></div>
+<h3 id="22-createactivate-your-venv-pyats-env">2.2 Create/Activate Your venv (<code>pyats-env</code>)</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><span class="ex">python3</span> <span class="at">-m</span> venv ~/.venvs/pyats-env</span>
+<span id="cb8-2"><span class="bu">source</span> ~/.venvs/pyats-env/bin/activate</span>
+<span id="cb8-3"><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">--upgrade</span> pip</span></code></pre></div>
+<h3 id="23-install-pyats--genie-recommended-minimum">2.3 Install pyATS + Genie (Recommended Minimum)</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><span class="ex">pip</span> install <span class="st">&quot;pyats[library]&quot;</span></span></code></pre></div>
+<p>Optional "everything" install:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><span class="ex">pip</span> install <span class="st">&quot;pyats[full]&quot;</span></span></code></pre></div>
+<h3 id="24-verify-install">2.4 Verify Install</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="ex">pyats</span> version check</span></code></pre></div>
+<hr />
+<h2 id="3-create-your-pyats-testbed-for-iosv-0">3) Create Your pyATS Testbed for <code>iosv-0</code></h2>
+<p>Create this folder structure:</p>
+<pre class="text"><code>~/lab/pyats-mcp/
+├── testbed/
+│   └── testbed.yaml
+└── mcp_server/
+    └── server.py</code></pre>
+<p>Create <code>~/lab/pyats-mcp/testbed/testbed.yaml</code>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><span class="fu">devices</span><span class="kw">:</span></span>
+<span id="cb13-2"><span class="at">  </span><span class="fu">iosv-0</span><span class="kw">:</span></span>
+<span id="cb13-3"><span class="at">    </span><span class="fu">os</span><span class="kw">:</span><span class="at"> iosxe</span></span>
+<span id="cb13-4"><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> router</span></span>
+<span id="cb13-5"><span class="at">    </span><span class="fu">credentials</span><span class="kw">:</span></span>
+<span id="cb13-6"><span class="at">      </span><span class="fu">default</span><span class="kw">:</span></span>
+<span id="cb13-7"><span class="at">        </span><span class="fu">username</span><span class="kw">:</span><span class="at"> cisco</span></span>
+<span id="cb13-8"><span class="at">        </span><span class="fu">password</span><span class="kw">:</span><span class="at"> cisco</span></span>
+<span id="cb13-9"><span class="at">    </span><span class="fu">connections</span><span class="kw">:</span></span>
+<span id="cb13-10"><span class="at">      </span><span class="fu">cli</span><span class="kw">:</span></span>
+<span id="cb13-11"><span class="at">        </span><span class="fu">protocol</span><span class="kw">:</span><span class="at"> ssh</span></span>
+<span id="cb13-12"><span class="at">        </span><span class="fu">ip</span><span class="kw">:</span><span class="at"> </span><span class="fl">192.168.30.181</span></span>
+<span id="cb13-13"><span class="at">        </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">22</span></span></code></pre></div>
+<p>If you're using SSH keys, we'll tell Unicon/SSH to use them (below), so you don't have to hard-store passwords.</p>
+<hr />
+<h2 id="4-quick-pyats-connectivity-test-no-mcp-yet">4) Quick pyATS Connectivity Test (No MCP Yet)</h2>
+<p>Create <code>~/lab/pyats-mcp/test_show.py</code>:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><span class="im">from</span> pyats.topology <span class="im">import</span> loader</span>
+<span id="cb14-2"></span>
+<span id="cb14-3">tb <span class="op">=</span> loader.load(<span class="st">&quot;testbed/testbed.yaml&quot;</span>)</span>
+<span id="cb14-4">dev <span class="op">=</span> tb.devices[<span class="st">&quot;iosv-0&quot;</span>]</span>
+<span id="cb14-5">dev.<span class="ex">connect</span>(log_stdout<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-6"><span class="bu">print</span>(dev.execute(<span class="st">&quot;show ip interface brief&quot;</span>))</span>
+<span id="cb14-7">dev.disconnect()</span></code></pre></div>
+<p>Run:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><span class="ex">python</span> test_show.py</span></code></pre></div>
+<p>If that works, pyATS + SSH to CML is correct.</p>
+<hr />
+<h2 id="5-build-your-mcp-server-the-bridge-copilot-will-use">5) Build Your MCP Server (the "Bridge" Copilot Will Use)</h2>
+<p>VS Code can run MCP servers locally and discover their tools. We'll use the official MCP Python SDK (<code>mcp</code>) and its <code>FastMCP</code> server.</p>
+<h3 id="51-install-mcp-sdk-into-the-same-venv">5.1 Install MCP SDK Into the Same venv</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><span class="ex">pip</span> install <span class="st">&quot;mcp[cli]&quot;</span></span></code></pre></div>
+<h3 id="52-create-the-mcp-server-file">5.2 Create the MCP Server File</h3>
+<p>Create <code>~/lab/pyats-mcp/mcp_server/server.py</code>:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><span class="im">import</span> os</span>
+<span id="cb17-2"><span class="im">from</span> typing <span class="im">import</span> Optional, Literal</span>
+<span id="cb17-3"></span>
+<span id="cb17-4"><span class="im">from</span> mcp.server.fastmcp <span class="im">import</span> FastMCP</span>
+<span id="cb17-5"><span class="im">from</span> pyats.topology <span class="im">import</span> loader</span>
+<span id="cb17-6"></span>
+<span id="cb17-7">mcp <span class="op">=</span> FastMCP(<span class="st">&quot;cml-pyats-tools&quot;</span>)</span>
+<span id="cb17-8"></span>
+<span id="cb17-9">TESTBED_PATH <span class="op">=</span> os.environ.get(<span class="st">&quot;PYATS_TESTBED&quot;</span>, <span class="st">&quot;testbed/testbed.yaml&quot;</span>)</span>
+<span id="cb17-10"></span>
+<span id="cb17-11"></span>
+<span id="cb17-12"><span class="kw">def</span> _connect(device_name: <span class="bu">str</span>):</span>
+<span id="cb17-13">    tb <span class="op">=</span> loader.load(TESTBED_PATH)</span>
+<span id="cb17-14">    <span class="cf">if</span> device_name <span class="kw">not</span> <span class="kw">in</span> tb.devices:</span>
+<span id="cb17-15">        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Unknown device &#39;</span><span class="sc">{</span>device_name<span class="sc">}</span><span class="ss">&#39;. Check </span><span class="sc">{</span>TESTBED_PATH<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb17-16">    dev <span class="op">=</span> tb.devices[device_name]</span>
+<span id="cb17-17"></span>
+<span id="cb17-18">    <span class="co"># Safer SSH defaults for lab usage (optional)</span></span>
+<span id="cb17-19">    dev.connections[<span class="st">&quot;cli&quot;</span>].setdefault(</span>
+<span id="cb17-20">        <span class="st">&quot;ssh_options&quot;</span>,</span>
+<span id="cb17-21">        <span class="st">&quot;-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null&quot;</span>,</span>
+<span id="cb17-22">    )</span>
+<span id="cb17-23"></span>
+<span id="cb17-24">    dev.<span class="ex">connect</span>(log_stdout<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb17-25">    <span class="cf">return</span> dev</span>
+<span id="cb17-26"></span>
+<span id="cb17-27"></span>
+<span id="cb17-28"><span class="at">@mcp.tool</span>()</span>
+<span id="cb17-29"><span class="kw">def</span> show_command(device: <span class="bu">str</span>, command: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb17-30">    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb17-31"><span class="co">    Run a SHOW command on a device and return output.</span></span>
+<span id="cb17-32"><span class="co">    Example: device=&quot;iosv-0&quot;, command=&quot;show ip interface brief&quot;</span></span>
+<span id="cb17-33"><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb17-34">    dev <span class="op">=</span> _connect(device)</span>
+<span id="cb17-35">    <span class="cf">try</span>:</span>
+<span id="cb17-36">        <span class="co"># Basic safety: allow only show commands (you can relax later)</span></span>
+<span id="cb17-37">        <span class="cf">if</span> <span class="kw">not</span> command.strip().lower().startswith(<span class="st">&quot;show&quot;</span>):</span>
+<span id="cb17-38">            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Only &#39;show ...&#39; commands allowed in show_command().&quot;</span>)</span>
+<span id="cb17-39">        <span class="cf">return</span> dev.execute(command)</span>
+<span id="cb17-40">    <span class="cf">finally</span>:</span>
+<span id="cb17-41">        dev.disconnect()</span>
+<span id="cb17-42"></span>
+<span id="cb17-43"></span>
+<span id="cb17-44"><span class="at">@mcp.tool</span>()</span>
+<span id="cb17-45"><span class="kw">def</span> apply_config(device: <span class="bu">str</span>, config: <span class="bu">str</span>, save: <span class="bu">bool</span> <span class="op">=</span> <span class="va">False</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb17-46">    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb17-47"><span class="co">    Apply configuration lines to a device.</span></span>
+<span id="cb17-48"><span class="co">    &#39;config&#39; can be multi-line.</span></span>
+<span id="cb17-49"><span class="co">    If save=True, will try to write memory.</span></span>
+<span id="cb17-50"><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb17-51">    dev <span class="op">=</span> _connect(device)</span>
+<span id="cb17-52">    <span class="cf">try</span>:</span>
+<span id="cb17-53">        out <span class="op">=</span> dev.configure(config)</span>
+<span id="cb17-54">        <span class="cf">if</span> save:</span>
+<span id="cb17-55">            out <span class="op">+=</span> <span class="st">&quot;</span><span class="ch">\n\n</span><span class="st">--- write memory ---</span><span class="ch">\n</span><span class="st">&quot;</span></span>
+<span id="cb17-56">            out <span class="op">+=</span> dev.execute(<span class="st">&quot;write memory&quot;</span>)</span>
+<span id="cb17-57">        <span class="cf">return</span> out</span>
+<span id="cb17-58">    <span class="cf">finally</span>:</span>
+<span id="cb17-59">        dev.disconnect()</span>
+<span id="cb17-60"></span>
+<span id="cb17-61"></span>
+<span id="cb17-62"><span class="at">@mcp.tool</span>()</span>
+<span id="cb17-63"><span class="kw">def</span> health_check(device: <span class="bu">str</span>, level: Literal[<span class="st">&quot;basic&quot;</span>, <span class="st">&quot;detailed&quot;</span>] <span class="op">=</span> <span class="st">&quot;basic&quot;</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb17-64">    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb17-65"><span class="co">    Simple health check example (extend later).</span></span>
+<span id="cb17-66"><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb17-67">    dev <span class="op">=</span> _connect(device)</span>
+<span id="cb17-68">    <span class="cf">try</span>:</span>
+<span id="cb17-69">        cmds <span class="op">=</span> [</span>
+<span id="cb17-70">            <span class="st">&quot;show version&quot;</span>,</span>
+<span id="cb17-71">            <span class="st">&quot;show ip interface brief&quot;</span>,</span>
+<span id="cb17-72">        ]</span>
+<span id="cb17-73">        <span class="cf">if</span> level <span class="op">==</span> <span class="st">&quot;detailed&quot;</span>:</span>
+<span id="cb17-74">            cmds <span class="op">+=</span> [</span>
+<span id="cb17-75">                <span class="st">&quot;show processes cpu | include one minute&quot;</span>,</span>
+<span id="cb17-76">                <span class="st">&quot;show memory statistics&quot;</span>,</span>
+<span id="cb17-77">                <span class="st">&quot;show ip route summary&quot;</span>,</span>
+<span id="cb17-78">            ]</span>
+<span id="cb17-79">        out <span class="op">=</span> []</span>
+<span id="cb17-80">        <span class="cf">for</span> c <span class="kw">in</span> cmds:</span>
+<span id="cb17-81">            out.append(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">===== </span><span class="sc">{</span>c<span class="sc">}</span><span class="ss"> =====</span><span class="ch">\n</span><span class="sc">{</span>dev<span class="sc">.</span>execute(c)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb17-82">        <span class="cf">return</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join(out)</span>
+<span id="cb17-83">    <span class="cf">finally</span>:</span>
+<span id="cb17-84">        dev.disconnect()</span>
+<span id="cb17-85"></span>
+<span id="cb17-86"></span>
+<span id="cb17-87"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb17-88">    <span class="co"># IMPORTANT for stdio MCP servers: do NOT print() to stdout in real servers.</span></span>
+<span id="cb17-89">    <span class="co"># FastMCP handles the protocol over stdout.</span></span>
+<span id="cb17-90">    mcp.run()</span></code></pre></div>
+<blockquote>
+<p><strong>Important:</strong> MCP stdio servers must not write normal <code>print()</code> logs to stdout or they can break the protocol (so keep logs minimal or use stderr/log files).</p>
+</blockquote>
+<h3 id="53-test-the-mcp-server-manually-sanity">5.3 Test the MCP Server Manually (Sanity)</h3>
+<p>Run:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><span class="ex">python</span> mcp_server/server.py</span></code></pre></div>
+<p>It will "wait" because VS Code will be the client; that's expected.</p>
+<hr />
+<h2 id="6-configure-vs-code-to-load-your-mcp-server">6) Configure VS Code to Load Your MCP Server</h2>
+<p>VS Code supports configuring MCP servers in <code>.vscode/mcp.json</code>.</p>
+<p>Create <code>~/lab/pyats-mcp/.vscode/mcp.json</code>:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb19-1"><span class="fu">{</span></span>
+<span id="cb19-2">  <span class="dt">&quot;servers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb19-3">    <span class="dt">&quot;cml-pyats-tools&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb19-4">      <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;stdio&quot;</span><span class="fu">,</span></span>
+<span id="cb19-5">      <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;/home/&lt;you&gt;/.venvs/pyats-env/bin/python&quot;</span><span class="fu">,</span></span>
+<span id="cb19-6">      <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;/home/&lt;you&gt;/lab/pyats-mcp/mcp_server/server.py&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb19-7">      <span class="dt">&quot;env&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb19-8">        <span class="dt">&quot;PYATS_TESTBED&quot;</span><span class="fu">:</span> <span class="st">&quot;/home/&lt;you&gt;/lab/pyats-mcp/testbed/testbed.yaml&quot;</span></span>
+<span id="cb19-9">      <span class="fu">}</span></span>
+<span id="cb19-10">    <span class="fu">}</span></span>
+<span id="cb19-11">  <span class="fu">}</span></span>
+<span id="cb19-12"><span class="fu">}</span></span></code></pre></div>
+<p>Now in VS Code:</p>
+<ol type="1">
+<li>Open folder: <code>~/lab/pyats-mcp</code></li>
+<li>Ensure you're on VS Code 1.102+</li>
+<li>Open Copilot Chat</li>
+<li>Look for MCP tools (VS Code shows tools when servers are connected)</li>
+</ol>
+<p>VS Code will prompt you to trust the MCP server (it runs code locally). Only trust your own server.</p>
+<hr />
+<h2 id="7-how-to-use-copilot-chat-natural-language-examples">7) How to Use Copilot Chat (Natural Language Examples)</h2>
+<p>Try prompts like:</p>
+<ul>
+<li><em>"Use the <code>cml-pyats-tools</code> server to run <code>show ip interface brief</code> on iosv-0."</em></li>
+<li><em>"Run a basic <code>health_check</code> on iosv-0."</em></li>
+<li><em>"Configure iosv-0: set hostname to <code>RANIL-LAB-1</code> and save."</em></li>
+</ul>
+<p>Because your MCP server exposes <code>show_command</code>, <code>apply_config</code>, and <code>health_check</code>, Copilot can call them as tools.</p>
+<hr />
+<h2 id="8-testing-checklist-end-to-end">8) Testing Checklist (End-to-End)</h2>
+<p><strong>Test A — Tool Discovery</strong></p>
+<ul>
+<li>Open Copilot Chat</li>
+<li>Confirm it shows your MCP server tools (or can call them)</li>
+</ul>
+<p><strong>Test B — Show Command</strong></p>
+<p>Ask Copilot:</p>
+<blockquote>
+<p>Run <code>show_command</code> on <code>iosv-0</code> with <code>"show version"</code>.</p>
+</blockquote>
+<p>Expected: router output returned in chat.</p>
+<p><strong>Test C — Safe Config Change</strong></p>
+<p>Ask Copilot:</p>
+<blockquote>
+<p>Apply config to <code>iosv-0</code>:</p>
+<pre class="text"><code>interface loopback123
+ ip address 10.123.123.1 255.255.255.255</code></pre>
+<p>and then verify with <code>show ip interface brief</code>.</p>
+</blockquote>
+<p><strong>Test D — Write Memory</strong></p>
+<p>Ask:</p>
+<blockquote>
+<p>Apply config to set hostname, <code>save=True</code>.</p>
+</blockquote>
+<hr />
+<h2 id="9-common-troubleshooting-the-ones-that-usually-hit-juniors">9) Common Troubleshooting (the Ones That Usually Hit Juniors)</h2>
+<h3 id="1-tools-not-showing-in-vs-code">1) "Tools Not Showing" in VS Code</h3>
+<ul>
+<li>Confirm VS Code version ≥ 1.102</li>
+<li>Confirm <code>.vscode/mcp.json</code> is valid JSON</li>
+<li>Use absolute paths</li>
+<li>Make sure venv python exists at that path</li>
+</ul>
+<h3 id="2-ssh-failures">2) SSH Failures</h3>
+<ul>
+<li>Confirm from terminal: <code>ssh user@192.168.30.181</code></li>
+<li>If key auth: ensure <code>ssh-copy-id</code> done, and router allows it</li>
+<li>If passwords: confirm credentials in <code>testbed.yaml</code></li>
+</ul>
+<h3 id="3-stdout-corruption--mcp-server-disconnects">3) "stdout Corruption / MCP Server Disconnects"</h3>
+<ul>
+<li>Remove <code>print()</code> from server</li>
+<li>Log to a file or stderr if needed (stdio is sensitive)</li>
+</ul>
+<h3 id="4-pyats-packages-missing">4) pyATS Packages Missing</h3>
+<p>Ensure you activated the venv before installs:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><span class="bu">source</span> ~/.venvs/pyats-env/bin/activate</span>
+<span id="cb21-2"><span class="ex">pip</span> install <span class="st">&quot;pyats[library]&quot;</span> <span class="st">&quot;mcp[cli]&quot;</span></span></code></pre></div>
+<hr />
+<h2 id="10-what-you-should-build-next-once-this-works">10) What You Should Build Next (Once This Works)</h2>
+<ol type="1">
+<li>Add <strong>command allow-lists</strong> (security): only permit safe commands, require confirmation for risky config.</li>
+<li>Add <strong>multi-device support</strong> (more routers in CML).</li>
+<li>Add a tool like <code>run_pyats_job(job_file)</code> once you start writing full pyATS test suites.</li>
+<li>Add <strong>"intent-based"</strong> tools like:
+<ul>
+<li><code>get_interfaces()</code></li>
+<li><code>check_bgp_neighbors()</code></li>
+<li><code>verify_routes(prefixes=...)</code></li>
+</ul></li>
+</ol>
+
+<p class="note">For education only. Always get permission before you test any system. The views are my own. First published on <a href="https://blog.ranilfernando.com/posts/ai-llm-network-automation-deep-dive/">blog.ranilfernando.com</a>.</p>
+</div></article>
+<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/modern-ai-automation-mcp-skill/"><span class="band sky"><img src="../../images/icons/robot.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">27 April 2026, 4 min read</span><h3>Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)</h3><span class="sum">A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.</span></span></a><a class="card art" href="../../articles/cisco-automation-lab/"><span class="band sky"><img src="../../images/icons/tools.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">26 September 2025, 1 min read</span><h3>Building a Practical Cisco Automation Lab</h3><span class="sum">A practical starting point for building a Cisco automation lab using Git, APIs, pyATS, Ansible, and CI/CD.</span></span></a><a class="card art" href="../../articles/cdfmc-automation-using-ansible/"><span class="band orange"><img src="../../images/icons/wall.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">29 April 2026, 7 min read</span><h3>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible</h3><span class="sum">A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.</span></span></a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="../../images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span><nav aria-label="More"><a href="../../articles/">All articles</a><a href="../../#videos">Videos</a><a href="../../#contact">Follow and contact</a></nav></div></footer>
+<script src="../../articles/articles.js"></script>
+</body>
+</html>

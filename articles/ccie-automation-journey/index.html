@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCIE Automation Journey – A Comprehensive Guide | Cyber Down Under</title>
+<meta name="description" content="A strategic roadmap to achieving CCIE Automation, covering exam structure, preparation strategy, tools, and real-world experience.">
+<link rel="canonical" href="https://web.cyberdownunder.com/articles/ccie-automation-journey/">
+<meta property="og:title" content="CCIE Automation Journey – A Comprehensive Guide">
+<meta property="og:description" content="A strategic roadmap to achieving CCIE Automation, covering exam structure, preparation strategy, tools, and real-world experience.">
+<meta property="og:image" content="https://web.cyberdownunder.com/images/share.jpg">
+<meta property="og:url" content="https://web.cyberdownunder.com/articles/ccie-automation-journey/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-11-29">
+<meta name="author" content="Ranil Fernando">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7556F2">
+<link rel="icon" href="../../images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../articles/articles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../images/logo.svg" alt="" width="44" height="44"><span>Cyber Down Under</span></a>
+  <nav aria-label="Main">
+    <a href="../../#attack">Attack map</a><a href="../../#videos">Videos</a><a href="../../articles/">Articles</a><a href="../../#today">Stay safe</a><a href="../../#about">About</a><a href="../../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+<header class="arthead sun"><div class="wrap arthead-in"><div><p class="meta"><a href="../">Articles</a> / Careers and certifications</p>
+<h1>CCIE Automation Journey – A Comprehensive Guide</h1><p class="lede">A strategic roadmap to achieving CCIE Automation, covering exam structure, preparation strategy, tools, and real-world experience.</p>
+<p class="by">By Ranil Fernando, <time datetime="2024-11-29">29 November 2024</time>. 5 min read.</p></div>
+<img src="../../images/icons/router.svg" alt="" width="170" height="170"></div></header>
+<div class="wrap prose">
+<details class="toc"><summary>In this article</summary><ol><li><a href="#the-evolutionary-context-of-ccie-automation">The Evolutionary Context of CCIE Automation</a></li><li><a href="#the-narrative-of-progression-a-candidates-journey">The Narrative of Progression: A Candidate&#x27;s Journey</a></li><li><a href="#strategic-methodology-for-expert-level-preparation">Strategic Methodology for Expert-Level Preparation</a></li><li><a href="#exam-topic-weighting">Exam Topic Weighting</a></li><li><a href="#the-architecture-of-the-v11-laboratory-environment">The Architecture of the v1.1 Laboratory Environment</a></li><li><a href="#practical-exam-format">Practical Exam Format</a></li><li><a href="#productivity-hacks-for-the-candidate-workstation">Productivity Hacks for the Candidate Workstation</a></li><li><a href="#conclusion-the-path-forward">Conclusion: The Path Forward</a></li></ol></details>
+<blockquote>
+<p>A Strategic Roadmap for Expert-Level Mastery and Architectural Certification</p>
+</blockquote>
+<p>The technological landscape governing global network infrastructure is undergoing a seismic shift from hardware-centric configurations to software-defined, automated orchestration. This evolution is perhaps most clearly articulated through the recent transformation of Cisco's highest-level automation credential. Effective February 2026, the <strong>Cisco Certified DevNet Expert</strong> is officially rebranded as the <strong>CCIE Automation</strong> certification. This move integrates automation into the storied CCIE lineage, signaling that programmatically-driven networking is no longer a niche specialty but a core pillar of expert-level enterprise architecture. Achieving this certification represents the pinnacle of professional validation for individuals capable of designing, deploying, and optimizing complex, automated network environments.</p>
+<h2 id="the-evolutionary-context-of-ccie-automation">The Evolutionary Context of CCIE Automation</h2>
+<p>The transition from the DevNet Expert moniker to CCIE Automation (v1.1) reflects a broader industry trend toward the <strong>"NetDevOps"</strong> paradigm. While the fundamental curriculum remains anchored in programmability and software development, the integration into the CCIE framework standardizes the credential alongside the CCIE Enterprise, Security, and Data Center tracks.</p>
+<p>This realignment ensures that the CCIE Automation professional is viewed with the same level of architectural authority as their infrastructure-focused peers. The rebranding also brings a refreshed v1.1 blueprint, which updates the software stack to mirror modern development environments, including the adoption of <strong>Python 3.13.9</strong> and <strong>Ubuntu 24.04 LTS</strong> for the candidate workstation.</p>
+<h2 id="the-narrative-of-progression-a-candidates-journey">The Narrative of Progression: A Candidate's Journey</h2>
+<p>The path to CCIE Automation is rarely linear and frequently involves a rigorous cycle of learning, failure, and refinement. A typical timeline for an experienced professional moving from the CCNP level to a first attempt at the CCIE lab may be approximately four months of intensive study.</p>
+<h3 id="my-journey">My Journey</h3>
+<p>I followed a structured learning path:</p>
+<p><strong>DevNet Associate → DevNet Professional → CCIE Automation Lab</strong></p>
+<p>After completing CCNP, I spent 4 months preparing for the first attempt at the CCIE lab.</p>
+<ul>
+<li>❌ <strong>Attempt 1</strong> — Failed</li>
+<li>❌ <strong>Attempt 2</strong> — Failed</li>
+<li>🚀 <strong>Attempt 3</strong> — Passed</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> This is normal. CCIE is designed to challenge even the best engineers.</p>
+</blockquote>
+<h2 id="strategic-methodology-for-expert-level-preparation">Strategic Methodology for Expert-Level Preparation</h2>
+<p>Success in the CCIE Automation lab requires a multifaceted approach that combines disciplined study with high-intensity practical training.</p>
+<h3 id="study-materials-reference">Study Materials Reference</h3>
+<p><strong>Cisco U:</strong></p>
+<ul>
+<li>Understanding Cisco Network Automation Essentials | DEVNAE</li>
+<li>Developing Applications Using Cisco Core Platforms and APIs | DEVCOR</li>
+<li>Implementing DevOps Solutions and Practices Using Cisco Platforms | DEVOPS</li>
+<li>Developing Applications and Automating Workflows using Cisco Platforms | DEVASC</li>
+<li>Implementing Automation for Cisco Enterprise Solutions | ENAUI</li>
+<li>Implementing Automation for Cisco Service Provider Solutions | SPAUI</li>
+<li>Network Automation Engineer | NETAUTO</li>
+<li>Network Security Engineer | NETSEC</li>
+<li>Core DevOps Skills</li>
+<li>Terraform – Introduction and Configuration</li>
+</ul>
+<h3 id="the-discipline-of-daily-practice">The Discipline of Daily Practice</h3>
+<p>Consistency is the single most critical factor in developing the "finger memory" required to navigate the Linux terminal, IDEs, and network CLIs. Expert candidates advocate for a <strong>"Lab Everyday"</strong> mentality.</p>
+<blockquote>
+<p><strong>Tip:</strong> Subdivide your study plan into topics and keep the exam scoring system in mind. Resolve quick tasks first and save difficult questions for last.</p>
+<p><strong>Tip:</strong> Focus on questions that award high marks to maintain momentum and speed.</p>
+</blockquote>
+<h3 id="deep-dive-conceptual-mastery">Deep-Dive Conceptual Mastery</h3>
+<p>The transition from a professional to an expert level requires moving beyond "how" to configure a tool to understanding the "why." This involves a deep dive into the theoretical underpinnings of protocols like <strong>NETCONF</strong>, <strong>RESTCONF</strong>, and <strong>gRPC</strong>, as well as the internal logic of frameworks like <strong>Cisco NSO</strong> and <strong>pyATS</strong>.</p>
+<h2 id="exam-topic-weighting">Exam Topic Weighting</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr class="header">
+<th>Weighting</th>
+<th>Exam Domain</th>
+<th>Key Technologies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20%</td>
+<td>Software Design, Development, and Deployment</td>
+<td>Git, CI/CD Pipelines, App Performance, Reliability</td>
+</tr>
+<tr class="even">
+<td>30%</td>
+<td>Infrastructure as Code (IaC)</td>
+<td>Python REST APIs, NETCONF/RESTCONF, Ansible, Terraform, NSO</td>
+</tr>
+<tr class="odd">
+<td>25%</td>
+<td>Network Programmability and Automation</td>
+<td>pyATS, Model-Driven Telemetry (MDT), gNMI, Catalyst Center</td>
+</tr>
+<tr class="even">
+<td>10%</td>
+<td>Containers</td>
+<td>Docker, Docker Compose, Kubernetes, Container Networking</td>
+</tr>
+<tr class="odd">
+<td>15%</td>
+<td>Security</td>
+<td>OWASP, OpenSSL, Secret Management (Vault), OAuth2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-architecture-of-the-v11-laboratory-environment">The Architecture of the v1.1 Laboratory Environment</h2>
+<h3 id="the-candidate-workstation-cws">The Candidate Workstation (CWS)</h3>
+<ul>
+<li><strong>OS:</strong> Ubuntu 24.04 LTS</li>
+<li><strong>Python:</strong> 3.13.9</li>
+<li><strong>Dependency Management:</strong> <code>uv</code> tool (replaces traditional <code>pip</code>/<code>venv</code>)</li>
+<li><strong>IDEs:</strong> Visual Studio Code (v1.105), PyCharm Community (2025)</li>
+<li><strong>API Testing:</strong> Bruno (v2.13)</li>
+</ul>
+<h3 id="virtualized-network-infrastructure">Virtualized Network Infrastructure</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr class="header">
+<th>Virtual Machine</th>
+<th>Version</th>
+<th>Role in Lab</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cisco Catalyst 8000V</td>
+<td>17.5</td>
+<td>Primary IOS-XE routing</td>
+</tr>
+<tr class="even">
+<td>Nexus 9300v (N9Kv)</td>
+<td>9.3(8)</td>
+<td>Data center switching</td>
+</tr>
+<tr class="odd">
+<td>IOSv / IOSvL2</td>
+<td>15.9 / 15.2</td>
+<td>Standard L2/L3 nodes</td>
+</tr>
+<tr class="even">
+<td>ACI Simulator</td>
+<td>APIC 6.1</td>
+<td>SDN automation</td>
+</tr>
+<tr class="odd">
+<td>Ubuntu Linux</td>
+<td>24.04 LTS</td>
+<td>External application hosting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practical-exam-format">Practical Exam Format</h2>
+<h3 id="module-1-design-3-hours">Module 1: Design (3 Hours)</h3>
+<ul>
+<li>Scenario-based, consultant-style questions.</li>
+<li>No access to live lab.</li>
+<li><strong>Constraint:</strong> Backward navigation is disabled.</li>
+</ul>
+<h3 id="module-2-deploy-operate-and-optimize-5-hours">Module 2: Deploy, Operate, and Optimize (5 Hours)</h3>
+<ul>
+<li>Hands-on access to topology and CWS.</li>
+<li>Focus on reading existing scripts, diagnosing failures, and fixing logic.</li>
+</ul>
+<h2 id="productivity-hacks-for-the-candidate-workstation">Productivity Hacks for the Candidate Workstation</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr class="header">
+<th>Shortcut</th>
+<th>Function</th>
+<th>Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl + P</code></td>
+<td>Quick Open</td>
+<td>Jump to any file</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl + Shift + P</code></td>
+<td>Command Palette</td>
+<td>Access commands quickly</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl + `</code></td>
+<td>Toggle Terminal</td>
+<td>Switch between editor and shell</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl + /</code></td>
+<td>Comment/Uncomment</td>
+<td>Fast debugging</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl + Shift + 5</code></td>
+<td>Split Terminal</td>
+<td>Monitor logs while running scripts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion-the-path-forward">Conclusion: The Path Forward</h2>
+<p>The journey to the CCIE Automation certification is a rigorous test of endurance and architectural vision. By following a structured study plan, practicing daily, and deep-diving into foundational theories, you can bridge the gap between associate-level knowledge and expert-level mastery. Persistence is the ultimate key; every failed attempt is a step toward the proficiency required to secure this prestigious credential.</p>
+
+<p class="note">For education only. Always get permission before you test any system. The views are my own. First published on <a href="https://blog.ranilfernando.com/posts/ccie-automation-journey/">blog.ranilfernando.com</a>.</p>
+</div></article>
+<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/ccde-journey/"><span class="band sun"><img src="../../images/icons/globe.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">28 November 2025, 18 min read</span><h3>Comprehensive Architectural Framework for the Cisco Certified Design Expert</h3><span class="sum">An architect&#x27;s guide to the CCDE v3.0/v3.1 practical exam — domains, mindset, AI infrastructure elective, and mentoring strategy.</span></span></a><a class="card art" href="../../articles/ethical-hacker-journey/"><span class="band sun"><img src="../../images/icons/key.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">17 July 2023, 8 min read</span><h3>Journey to Becoming an Ethical Hacker and Penetration Tester</h3><span class="sum">A practical roadmap to becoming an ethical hacker, covering fundamentals, tools, certifications, and real-world skills.</span></span></a><a class="card art" href="../../articles/cdfmc-automation-using-ansible/"><span class="band orange"><img src="../../images/icons/wall.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">29 April 2026, 7 min read</span><h3>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible</h3><span class="sum">A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.</span></span></a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="../../images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span><nav aria-label="More"><a href="../../articles/">All articles</a><a href="../../#videos">Videos</a><a href="../../#contact">Follow and contact</a></nav></div></footer>
+<script src="../../articles/articles.js"></script>
+</body>
+</html>

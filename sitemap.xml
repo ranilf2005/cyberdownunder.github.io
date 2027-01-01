@@ -1,2 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://web.cyberdownunder.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://web.cyberdownunder.com/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/cdfmc-automation-using-ansible/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/modern-ai-automation-mcp-skill/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/secure-firewall-snortml/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/ccde-journey/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/ai-llm-network-automation-deep-dive/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/cisco-automation-lab/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/secure-firewall-fmc-rest-api-ips/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/secure-firewall-terraform-automation/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/mcp-server-security-framework/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/zero-trust-telecom-networks-playbook/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/ccie-automation-journey/</loc></url>
+<url><loc>https://web.cyberdownunder.com/articles/ethical-hacker-journey/</loc></url>
+</urlset>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Ship an MCP Server: A Security Framework for Agentic AI Integrations | Cyber Down Under</title>
+<meta name="description" content="A practical framework for evaluating and hardening MCP servers before production.">
+<link rel="canonical" href="https://web.cyberdownunder.com/articles/mcp-server-security-framework/">
+<meta property="og:title" content="Before You Ship an MCP Server: A Security Framework for Agentic AI Integrations">
+<meta property="og:description" content="A practical framework for evaluating and hardening MCP servers before production.">
+<meta property="og:image" content="https://web.cyberdownunder.com/images/share.jpg">
+<meta property="og:url" content="https://web.cyberdownunder.com/articles/mcp-server-security-framework/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-05-02">
+<meta name="author" content="Ranil Fernando">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7556F2">
+<link rel="icon" href="../../images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../articles/articles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../images/logo.svg" alt="" width="44" height="44"><span>Cyber Down Under</span></a>
+  <nav aria-label="Main">
+    <a href="../../#attack">Attack map</a><a href="../../#videos">Videos</a><a href="../../articles/">Articles</a><a href="../../#today">Stay safe</a><a href="../../#about">About</a><a href="../../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+<header class="arthead mint"><div class="wrap arthead-in"><div><p class="meta"><a href="../">Articles</a> / Security design</p>
+<h1>Before You Ship an MCP Server: A Security Framework for Agentic AI Integrations</h1><p class="lede">A practical framework for evaluating and hardening MCP servers before production.</p>
+<p class="by">By Ranil Fernando, <time datetime="2025-05-02">2 May 2025</time>. 5 min read.</p></div>
+<img src="../../images/icons/server.svg" alt="" width="170" height="170"></div></header>
+<div class="wrap prose">
+<details class="toc"><summary>In this article</summary><ol><li><a href="#why-mcp-servers-are-becoming-a-new-attack-surface">Why MCP servers are becoming a new attack surface</a></li><li><a href="#common-mcp-security-failure-modes">Common MCP security failure modes</a></li><li><a href="#the-prod-mcp-framework">The PROD-MCP framework</a></li><li><a href="#p--privilege-and-policy">P — Privilege and policy</a></li><li><a href="#r--runtime-isolation">R — Runtime isolation</a></li><li><a href="#o--oauth-grade-authorization">O — OAuth-grade authorization</a></li><li><a href="#d--data-controls">D — Data controls</a></li><li><a href="#m--monitoring-and-immutable-audit">M — Monitoring and immutable audit</a></li><li><a href="#c--change-control">C — Change control</a></li><li><a href="#security-tests-for-mcp-servers">Security tests for MCP servers</a></li><li><a href="#practical-go-live-checklist">Practical go-live checklist</a></li><li><a href="#common-anti-patterns-and-safer-alternatives">Common anti-patterns and safer alternatives</a></li><li><a href="#conclusion">Conclusion</a></li></ol></details>
+<p>Model Context Protocol, or MCP, is accelerating agentic AI adoption by standardizing how models connect to tools and data through MCP servers. However, building and deploying a bring-your-own MCP server can introduce enterprise risk if security is not designed from the start.</p>
+<p>This article provides a practical framework for evaluating and hardening MCP servers before production.</p>
+<h2 id="why-mcp-servers-are-becoming-a-new-attack-surface">Why MCP servers are becoming a new attack surface</h2>
+<p>MCP servers act as trusted bridges between AI runtimes and enterprise systems such as APIs, databases, command-line tools, ticketing platforms, routers, firewalls, and cloud resources.</p>
+<p>That convenience creates risk. A poorly governed MCP server can expose sensitive systems to prompt injection, tool injection, over-privileged access, unintended data disclosure, weak authorization, supply-chain exposure, and unsafe runtime execution.</p>
+<p>The risk is not MCP itself. The risk is deploying MCP servers without a secure operating model.</p>
+<h2 id="common-mcp-security-failure-modes">Common MCP security failure modes</h2>
+<h3 id="prompt-injection-becomes-action-injection">Prompt injection becomes action injection</h3>
+<p>Prompt injection can influence the model through malicious instructions embedded in documents, tickets, webpages, logs, or other untrusted content. In an MCP environment, this can lead to real actions such as data export, privilege escalation, policy changes, or unsafe administrative operations.</p>
+<h3 id="tool-poisoning-and-tool-confusion">Tool poisoning and tool confusion</h3>
+<p>If tool descriptions, parameters, or outputs are manipulated or poorly designed, the agent may be steered toward unsafe operations.</p>
+<h3 id="unintended-data-disclosure">Unintended data disclosure</h3>
+<p>MCP servers often sit close to sensitive enterprise data sources. If tools return too much data, confidential information may leak to users, logs, prompts, or downstream systems.</p>
+<h3 id="missing-or-weak-authorization">Missing or weak authorization</h3>
+<p>Remote MCP servers should be treated like real production services. Weak authorization can allow users or agents to invoke tools beyond their approved scope.</p>
+<h3 id="over-privileged-tool-design">Over-privileged tool design</h3>
+<p>Tools that can run arbitrary commands, query any database table, or modify any policy create excessive risk. Narrow, task-specific tools are safer.</p>
+<h3 id="supply-chain-exposure">Supply-chain exposure</h3>
+<p>Community MCP examples, dependencies, and plugins can introduce insecure defaults or vulnerable packages.</p>
+<h3 id="runtime-compromise">Runtime compromise</h3>
+<p>If an MCP server runs on a developer laptop, shared virtual machine, or permissive container, compromise can become a pivot point into corporate networks.</p>
+<h2 id="the-prod-mcp-framework">The PROD-MCP framework</h2>
+<p>Use this framework as a pre-production gate before shipping MCP servers.</p>
+<h2 id="p--privilege-and-policy">P — Privilege and policy</h2>
+<p>Design tools with least privilege.</p>
+<p>Recommended controls:</p>
+<ul>
+<li>Split tools into narrow scopes.</li>
+<li>Use deny-by-default permissions.</li>
+<li>Enforce validation inside the tool, not only in the prompt.</li>
+<li>Avoid arbitrary command execution.</li>
+</ul>
+<p>A safer tool design is a specific operation such as get firewall health, rather than a generic run any command capability.</p>
+<p>Success metric: every tool has a documented scope, validated inputs, and no unrestricted administrative capability.</p>
+<h2 id="r--runtime-isolation">R — Runtime isolation</h2>
+<p>Run MCP servers in isolated environments.</p>
+<p>Recommended controls:</p>
+<ul>
+<li>Containers or sandboxed runtimes.</li>
+<li>Network egress allow-lists.</li>
+<li>Separate development, test, and production environments.</li>
+<li>Separate credentials per environment.</li>
+</ul>
+<p>The goal is to contain damage if the MCP server is compromised.</p>
+<h2 id="o--oauth-grade-authorization">O — OAuth-grade authorization</h2>
+<p>If the MCP server is remotely accessible, treat it like a production service.</p>
+<p>Recommended controls:</p>
+<ul>
+<li>Strong authentication.</li>
+<li>OAuth-based authorization for HTTP transports.</li>
+<li>Short-lived tokens.</li>
+<li>Audience and scope validation.</li>
+<li>Identity binding for every tool call.</li>
+</ul>
+<p>Each tool call should be traceable to a user, client, server, and environment.</p>
+<h2 id="d--data-controls">D — Data controls</h2>
+<p>Minimize and protect data returned by tools.</p>
+<p>Recommended controls:</p>
+<ul>
+<li>Return only the minimum data needed.</li>
+<li>Redact secrets, tokens, passwords, and keys.</li>
+<li>Classify regulated content.</li>
+<li>Treat logs as sensitive.</li>
+<li>Apply retention and access controls.</li>
+</ul>
+<h2 id="m--monitoring-and-immutable-audit">M — Monitoring and immutable audit</h2>
+<p>You need telemetry that answers:</p>
+<ul>
+<li>Who invoked the tool?</li>
+<li>Which tool was invoked?</li>
+<li>What inputs were provided?</li>
+<li>What result was returned?</li>
+<li>Which client and environment were used?</li>
+<li>When did the action happen?</li>
+</ul>
+<p>Minimum logging should include authentication events, tool call events, sanitized errors, exceptions, and administrative changes to the MCP server.</p>
+<h2 id="c--change-control">C — Change control</h2>
+<p>Use DevSecOps gates before adding or expanding MCP tools.</p>
+<p>Recommended controls:</p>
+<ul>
+<li>Infrastructure as code.</li>
+<li>Signed artifacts.</li>
+<li>Pinned dependencies.</li>
+<li>Software bills of materials where possible.</li>
+<li>Security review for new tools.</li>
+<li>Automated tests for abuse cases.</li>
+</ul>
+<h2 id="security-tests-for-mcp-servers">Security tests for MCP servers</h2>
+<p>A production MCP pipeline should include tests that simulate realistic attack paths.</p>
+<h3 id="prompt-and-tool-injection-tests">Prompt and tool injection tests</h3>
+<p>Feed malicious instructions through content sources and verify unsafe tool calls are blocked.</p>
+<h3 id="overreach-tests">Overreach tests</h3>
+<p>Attempt requests such as exporting all records. The tool should refuse or return only a constrained subset.</p>
+<h3 id="authorization-tests">Authorization tests</h3>
+<p>Verify that tokens without scope cannot invoke sensitive tools.</p>
+<h3 id="data-leakage-tests">Data leakage tests</h3>
+<p>Confirm secrets never appear in outputs or logs.</p>
+<h3 id="runtime-escape-tests">Runtime escape tests</h3>
+<p>If tools execute code or shell commands, validate sandbox and network controls.</p>
+<h2 id="practical-go-live-checklist">Practical go-live checklist</h2>
+<h3 id="identity-and-access">Identity and access</h3>
+<ul>
+<li>Strong authentication for operators and clients.</li>
+<li>Authorization for remote usage.</li>
+<li>Scoped tokens with time limits.</li>
+<li>Least privilege per tool.</li>
+<li>No god tools.</li>
+</ul>
+<h3 id="runtime-and-network">Runtime and network</h3>
+<ul>
+<li>Container or sandbox isolation.</li>
+<li>Egress allow-listing.</li>
+<li>DNS controls.</li>
+<li>Secrets stored in a vault.</li>
+<li>No secrets in code or logs.</li>
+</ul>
+<h3 id="data-protection">Data protection</h3>
+<ul>
+<li>Secret redaction.</li>
+<li>Data minimization.</li>
+<li>Pagination, filters, and limits.</li>
+<li>Logging redaction.</li>
+</ul>
+<h3 id="operational-safety">Operational safety</h3>
+<ul>
+<li>Audit logs.</li>
+<li>Monitoring dashboards.</li>
+<li>Rate limiting.</li>
+<li>Abuse protections.</li>
+<li>Incident response playbook.</li>
+</ul>
+<h3 id="assurance">Assurance</h3>
+<ul>
+<li>Injection tests pass.</li>
+<li>Abuse tests pass.</li>
+<li>Security review completed.</li>
+<li>Tool scopes approved.</li>
+</ul>
+<h2 id="common-anti-patterns-and-safer-alternatives">Common anti-patterns and safer alternatives</h2>
+<h3 id="anti-pattern-arbitrary-shell-command-tools">Anti-pattern: arbitrary shell command tools</h3>
+<p>A safer alternative is to use predefined operations, strict allow-lists, sandboxing, and human approval for privileged actions.</p>
+<h3 id="anti-pattern-one-token-can-do-everything">Anti-pattern: one token can do everything</h3>
+<p>A safer alternative is to use scoped tokens per tool group, separating read, write, and administrative privileges.</p>
+<h3 id="anti-pattern-authentication-will-be-added-later">Anti-pattern: authentication will be added later</h3>
+<p>If the server is not local-only and single-user, design authentication and authorization from day one.</p>
+<h3 id="anti-pattern-logs-store-everything">Anti-pattern: logs store everything</h3>
+<p>Use structured logs with redaction and minimal payload retention.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>MCP is becoming a standard bridge for agentic AI. It enables models to act through tools and data sources, but it also creates a new control plane.</p>
+<p>If deployed casually, MCP servers can amplify prompt injection into action injection, increase data leakage risk, and concentrate privilege into a single integration layer.</p>
+<p>A repeatable pre-production framework based on least privilege, runtime isolation, robust authorization, data controls, monitoring, and change management helps teams capture the value of agentic AI without accepting unnecessary risk.</p>
+
+<p class="note">For education only. Always get permission before you test any system. The views are my own. First published on <a href="https://blog.ranilfernando.com/posts/mcp-server-security-framework/">blog.ranilfernando.com</a>.</p>
+</div></article>
+<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/zero-trust-telecom-networks-playbook/"><span class="band mint"><img src="../../images/icons/tower.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">25 April 2025, 6 min read</span><h3>Operationalizing Zero Trust in Telecom Networks: A Practical Playbook for 5G, SD-WAN, and Hybrid Cloud</h3><span class="sum">A practical operations-first approach to Zero Trust for telecom networks.</span></span></a><a class="card art" href="../../articles/cdfmc-automation-using-ansible/"><span class="band orange"><img src="../../images/icons/wall.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">29 April 2026, 7 min read</span><h3>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible</h3><span class="sum">A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.</span></span></a><a class="card art" href="../../articles/modern-ai-automation-mcp-skill/"><span class="band sky"><img src="../../images/icons/robot.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">27 April 2026, 4 min read</span><h3>Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)</h3><span class="sum">A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.</span></span></a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="../../images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span><nav aria-label="More"><a href="../../articles/">All articles</a><a href="../../#videos">Videos</a><a href="../../#contact">Follow and contact</a></nav></div></footer>
+<script src="../../articles/articles.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode) | Cyber Down Under</title>
+<meta name="description" content="A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.">
+<link rel="canonical" href="https://web.cyberdownunder.com/articles/modern-ai-automation-mcp-skill/">
+<meta property="og:title" content="Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)">
+<meta property="og:description" content="A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.">
+<meta property="og:image" content="https://web.cyberdownunder.com/images/share.jpg">
+<meta property="og:url" content="https://web.cyberdownunder.com/articles/modern-ai-automation-mcp-skill/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-04-27">
+<meta name="author" content="Ranil Fernando">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7556F2">
+<link rel="icon" href="../../images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../articles/articles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../"><img src="../../images/logo.svg" alt="" width="44" height="44"><span>Cyber Down Under</span></a>
+  <nav aria-label="Main">
+    <a href="../../#attack">Attack map</a><a href="../../#videos">Videos</a><a href="../../articles/">Articles</a><a href="../../#today">Stay safe</a><a href="../../#about">About</a><a href="../../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+<header class="arthead sky"><div class="wrap arthead-in"><div><p class="meta"><a href="../">Articles</a> / AI and automation</p>
+<h1>Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)</h1><p class="lede">A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.</p>
+<p class="by">By Ranil Fernando, <time datetime="2026-04-27">27 April 2026</time>. 4 min read.</p></div>
+<img src="../../images/icons/robot.svg" alt="" width="170" height="170"></div></header>
+<div class="wrap prose">
+<details class="toc"><summary>In this article</summary><ol><li><a href="#-introduction">🎯 Introduction</a></li><li><a href="#-what-is-mcp-model-context-protocol">🧠 What is MCP (Model Context Protocol)?</a></li><li><a href="#-what-is-skillmd--agentmd-opencode-style">🧠 What is SKILL.md / agent.md (OpenCode Style)?</a></li><li><a href="#️-mcp-vs-skillmd--core-comparison">⚖️ MCP vs SKILL.md — Core Comparison</a></li><li><a href="#-token-usage-comparison-critical">💰 Token Usage Comparison (CRITICAL)</a></li><li><a href="#-visualizing-the-difference">📊 Visualizing the Difference</a></li><li><a href="#-real-world-example">🧪 Real-World Example</a></li><li><a href="#️-key-limitations">⚠️ Key Limitations</a></li><li><a href="#-when-to-use-what">🧠 When to Use What?</a></li><li><a href="#️-recommended-architecture-best-practice">🏗️ Recommended Architecture (Best Practice)</a></li><li><a href="#-my-recommendation-from-real-experience">🚀 My Recommendation (From Real Experience)</a></li><li><a href="#-key-takeaways">🔥 Key Takeaways</a></li><li><a href="#-conclusion">🏁 Conclusion</a></li></ol></details>
+<blockquote>
+<p>A practical comparison for network &amp; security automation engineers.</p>
+</blockquote>
+<h2 id="-introduction">🎯 Introduction</h2>
+<p>As AI and Large Language Models (LLMs) evolve, the way we integrate them into real-world automation workflows is rapidly changing.</p>
+<p>Two emerging patterns are gaining traction:</p>
+<ul>
+<li><strong>Model Context Protocol (MCP)</strong> → Tool-driven, structured AI integration.</li>
+<li><strong>SKILL.md / agent.md (OpenCode-style agents)</strong> → Prompt-driven, instruction-based AI behavior.</li>
+</ul>
+<p>If you're building AI-driven automation platforms (e.g., pyATS + Cisco + APIs + LLMs), choosing the right approach is critical for:</p>
+<ul>
+<li>Scalability</li>
+<li>Cost (token usage)</li>
+<li>Reliability</li>
+<li>Maintainability</li>
+</ul>
+<p>In this blog, I'll break down:</p>
+<ul>
+<li>What MCP and SKILL.md are</li>
+<li>Key differences</li>
+<li>Token usage implications</li>
+<li>When to use each</li>
+<li>Real-world architecture guidance</li>
+</ul>
+<h2 id="-what-is-mcp-model-context-protocol">🧠 What is MCP (Model Context Protocol)?</h2>
+<p><strong>Model Context Protocol (MCP)</strong> is a structured way to connect LLMs to real tools and systems.</p>
+<p>Instead of prompting the model to "figure things out," you expose tools like:</p>
+<ul>
+<li>Python functions</li>
+<li>APIs (Cisco FMC, SD-WAN, DNA-C)</li>
+<li>Automation frameworks (pyATS)</li>
+</ul>
+<h3 id="-how-mcp-works">🔧 How MCP Works</h3>
+<ol type="1">
+<li>User sends a natural language request.</li>
+<li>LLM interprets intent.</li>
+<li>MCP routes the request to a tool/function.</li>
+<li>Tool executes (Python/API).</li>
+<li>Result is returned to the user.</li>
+</ol>
+<h2 id="-what-is-skillmd--agentmd-opencode-style">🧠 What is SKILL.md / agent.md (OpenCode Style)?</h2>
+<p>This is a <strong>prompt-engineering-based</strong> approach.</p>
+<p>You define:</p>
+<ul>
+<li>Instructions</li>
+<li>Behavior</li>
+<li>Context</li>
+<li>Examples</li>
+</ul>
+<p>…inside files like:</p>
+<ul>
+<li><code>SKILL.md</code></li>
+<li><code>agent.md</code></li>
+</ul>
+<h3 id="-how-it-works">🔧 How It Works</h3>
+<ol type="1">
+<li>LLM receives:
+<ul>
+<li>Prompt</li>
+<li>Instructions (<code>SKILL.md</code>)</li>
+<li>Context</li>
+</ul></li>
+<li>LLM generates output directly.</li>
+<li>No strict tool execution layer.</li>
+</ol>
+<blockquote>
+<p>It's more flexible, but less structured.</p>
+</blockquote>
+<h2 id="️-mcp-vs-skillmd--core-comparison">⚖️ MCP vs SKILL.md — Core Comparison</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>MCP</th>
+<th>SKILL.md / agent.md</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Architecture</td>
+<td>Tool-based</td>
+<td>Prompt-based</td>
+</tr>
+<tr class="even">
+<td>Execution</td>
+<td>Real tools (Python/API)</td>
+<td>LLM-generated</td>
+</tr>
+<tr class="odd">
+<td>Reliability</td>
+<td>High</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td>Flexibility</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr class="odd">
+<td>Debugging</td>
+<td>Easier</td>
+<td>Harder</td>
+</tr>
+<tr class="even">
+<td>Determinism</td>
+<td>Strong</td>
+<td>Weak</td>
+</tr>
+<tr class="odd">
+<td>Security</td>
+<td>Controlled</td>
+<td>Risk of hallucination</td>
+</tr>
+<tr class="even">
+<td>Best Use</td>
+<td>Production systems</td>
+<td>Prototyping / lightweight tasks</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-token-usage-comparison-critical">💰 Token Usage Comparison (CRITICAL)</h2>
+<p>This is where things get very important for real-world deployments.</p>
+<h3 id="-skillmd--agentmd-token-usage">🔹 SKILL.md / agent.md Token Usage</h3>
+<p>Each request includes:</p>
+<ul>
+<li>Full prompt</li>
+<li>Instructions</li>
+<li>Context</li>
+<li>Examples</li>
+</ul>
+<p>Typical token consumption:</p>
+<blockquote>
+<p><strong>2,000 – 10,000 tokens per request</strong></p>
+</blockquote>
+<p>❗ Problems:</p>
+<ul>
+<li>Expensive</li>
+<li>Slower</li>
+<li>Repetitive context</li>
+</ul>
+<h3 id="-mcp-token-usage">🔹 MCP Token Usage</h3>
+<p>MCP minimizes token usage by:</p>
+<ul>
+<li>Sending only intent</li>
+<li>Offloading execution to tools</li>
+</ul>
+<p>Typical token consumption:</p>
+<blockquote>
+<p><strong>200 – 1,000 tokens per request</strong></p>
+</blockquote>
+<p>✅ Benefits:</p>
+<ul>
+<li>Lower cost</li>
+<li>Faster execution</li>
+<li>Scalable</li>
+</ul>
+<h2 id="-visualizing-the-difference">📊 Visualizing the Difference</h2>
+<h3 id="skillmd-approach">SKILL.md Approach</h3>
+<pre class="text"><code>User Request
+   ↓
+LLM (Prompt + Context + Instructions)
+   ↓
+Generated Output</code></pre>
+<blockquote>
+<p>Heavy token usage every time.</p>
+</blockquote>
+<h3 id="mcp-approach">MCP Approach</h3>
+<pre class="text"><code>User Request
+   ↓
+LLM (Intent only)
+   ↓
+Tool Call (Python/API)
+   ↓
+Execution Result</code></pre>
+<blockquote>
+<p>Minimal tokens, real execution.</p>
+</blockquote>
+<h2 id="-real-world-example">🧪 Real-World Example</h2>
+<p><strong>Scenario:</strong> <em>"Check firewall health and fix critical issues."</em></p>
+<h3 id="-skillmd-approach">🔹 SKILL.md Approach</h3>
+<p>LLM must:</p>
+<ul>
+<li>Parse logs</li>
+<li>Generate logic</li>
+<li>Suggest fixes</li>
+</ul>
+<p>❗ Risks:</p>
+<ul>
+<li>Hallucination</li>
+<li>Inconsistent output</li>
+</ul>
+<h3 id="-mcp-approach">🔹 MCP Approach</h3>
+<p>LLM:</p>
+<ul>
+<li>Calls <code>run_pyats_health_check()</code></li>
+<li>Calls <code>fix_firewall_policy()</code></li>
+</ul>
+<p>Result:</p>
+<ul>
+<li>Accurate</li>
+<li>Repeatable</li>
+<li>Production-ready</li>
+</ul>
+<h2 id="️-key-limitations">⚠️ Key Limitations</h2>
+<h3 id="-skillmd--agentmd">❌ SKILL.md / agent.md</h3>
+<ul>
+<li>High token cost</li>
+<li>Non-deterministic</li>
+<li>Hard to debug</li>
+<li>Risk of incorrect outputs</li>
+</ul>
+<h3 id="-mcp">❌ MCP</h3>
+<ul>
+<li>Requires backend development</li>
+<li>Needs tool integration</li>
+<li>Slightly more complex setup</li>
+</ul>
+<h2 id="-when-to-use-what">🧠 When to Use What?</h2>
+<h3 id="-use-mcp-when">✅ Use MCP when:</h3>
+<ul>
+<li>Building production systems</li>
+<li>Integrating with Cisco APIs (FMC, SD-WAN)</li>
+<li>Using pyATS / automation frameworks</li>
+<li>Cost optimization matters</li>
+<li>Accuracy is critical</li>
+</ul>
+<h3 id="-use-skillmd-when">✅ Use SKILL.md when:</h3>
+<ul>
+<li>Rapid prototyping</li>
+<li>Knowledge-based tasks</li>
+<li>Documentation generation</li>
+<li>Simple workflows</li>
+</ul>
+<h2 id="️-recommended-architecture-best-practice">🏗️ Recommended Architecture (Best Practice)</h2>
+<p>For modern AI automation systems, use a <strong>hybrid approach</strong>:</p>
+<pre class="text"><code>LLM (Chat Interface)
+   ↓
+MCP (Tool Orchestration Layer)
+   ↓
+Python / APIs / pyATS / Cisco Platforms</code></pre>
+<p>Optional:</p>
+<ul>
+<li><code>SKILL.md</code> for the guidance layer</li>
+<li>MCP for execution</li>
+</ul>
+<h2 id="-my-recommendation-from-real-experience">🚀 My Recommendation (From Real Experience)</h2>
+<p>Based on real-world automation (Cisco + AI + MCP):</p>
+<blockquote>
+<p><strong>MCP is the future for production AI systems.</strong></p>
+</blockquote>
+<p>Why?</p>
+<ul>
+<li>Lower token cost</li>
+<li>Higher reliability</li>
+<li>Better integration</li>
+<li>Scalable architecture</li>
+</ul>
+<h2 id="-key-takeaways">🔥 Key Takeaways</h2>
+<ul>
+<li><strong>SKILL.md</strong> = flexible but expensive and less reliable</li>
+<li><strong>MCP</strong> = structured, scalable, and production-ready</li>
+<li><strong>Token efficiency</strong> is a major deciding factor</li>
+<li><strong>Hybrid approach</strong> = best of both worlds</li>
+</ul>
+<h2 id="-conclusion">🏁 Conclusion</h2>
+<p>As AI evolves, the shift is clear:</p>
+<blockquote>
+<p>From prompt engineering → to structured AI systems.</p>
+</blockquote>
+<p>If you're building:</p>
+<ul>
+<li>Network automation platforms</li>
+<li>Security automation (FMC, FTD, SIEM)</li>
+<li>AI-driven operations</li>
+</ul>
+<p>…then <strong>MCP should be your foundation</strong>.</p>
+
+<p class="note">For education only. Always get permission before you test any system. The views are my own. First published on <a href="https://blog.ranilfernando.com/posts/modern-ai--automation-mcp-skill/">blog.ranilfernando.com</a>.</p>
+</div></article>
+<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/ai-llm-network-automation-deep-dive/"><span class="band sky"><img src="../../images/icons/atom.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">27 November 2025, 12 min read</span><h3>AI/LLM-Driven Network Automation with Natural Language (Deep Dive)</h3><span class="sum">From Copilot chat to real Cisco devices using MCP, pyATS, and CML — a practical architecture and lab guide.</span></span></a><a class="card art" href="../../articles/cisco-automation-lab/"><span class="band sky"><img src="../../images/icons/tools.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">26 September 2025, 1 min read</span><h3>Building a Practical Cisco Automation Lab</h3><span class="sum">A practical starting point for building a Cisco automation lab using Git, APIs, pyATS, Ansible, and CI/CD.</span></span></a><a class="card art" href="../../articles/cdfmc-automation-using-ansible/"><span class="band orange"><img src="../../images/icons/wall.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">29 April 2026, 7 min read</span><h3>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible</h3><span class="sum">A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.</span></span></a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="../../images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span><nav aria-label="More"><a href="../../articles/">All articles</a><a href="../../#videos">Videos</a><a href="../../#contact">Follow and contact</a></nav></div></footer>
+<script src="../../articles/articles.js"></script>
+</body>
+</html>
