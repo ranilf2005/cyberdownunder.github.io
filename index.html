@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Down Under: technology, explained clearly</title>
+<meta name="description" content="Animated videos on cybersecurity, networking, telecom, AI and cloud, in plain English. Made in Australia.">
+<link rel="canonical" href="https://www.cyberdownunder.com/">
+<meta property="og:title" content="Cyber Down Under">
+<meta property="og:description" content="Technology, explained clearly. Cybersecurity, networking, telecom, AI and cloud.">
+<meta property="og:image" content="https://www.cyberdownunder.com/images/share.jpg">
+<meta property="og:url" content="https://www.cyberdownunder.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7556F2">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="images/logo.svg" alt="" width="44" height="44"><span>Cyber Down Under</span></a>
+  <nav aria-label="Main">
+    <a href="#attack">Follow an attack</a><a href="#videos">Videos</a><a href="#today">Stay safe</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <h1>Technology, <em>explained clearly</em></h1>
+      <p class="lead">Animated videos on cybersecurity, networking, telecom, AI and cloud. Plain English, clear pictures and nothing to sell.</p>
+      <p class="go"><a class="btn sun" href="#videos">See the videos</a> <a class="btn" href="#attack">Follow an attack</a></p>
+      <p class="social" id="social" hidden></p>
+    </div>
+    <div id="trailer" class="trailer"></div>
+  </div>
+</section>
+
+<section id="attack" class="attack">
+  <div class="wrap">
+    <h2>Follow an attack</h2>
+    <p class="intro">Mia works in accounts. One email arrives on Tuesday. Step through the six stages, then switch the defences on.</p>
+    <div class="stages" id="stages" role="group" aria-label="Attack stages"></div>
+    <div class="lab">
+      <div class="map" id="map" aria-hidden="true"></div>
+      <div class="told">
+        <p class="num" id="num"></p>
+        <div aria-live="polite"><h3 id="name"></h3><p id="what"></p><p id="fix" class="fix"></p></div>
+        <div class="ctl">
+          <button type="button" class="btn" id="def" aria-pressed="false">Switch defences on</button>
+          <button type="button" class="btn sun" id="next">Next stage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="videos">
+  <div class="wrap">
+    <h2>Videos</h2>
+    <div class="grid" id="long"></div>
+    <h2 class="sub">Shorts</h2>
+    <p class="intro">One idea each, in under 30 seconds.</p>
+  </div>
+  <div class="reel" id="shorts" tabindex="0" role="region" aria-label="Shorts"></div>
+</section>
+
+<section id="today" class="today">
+  <div class="wrap">
+    <h2>Five things to do today</h2>
+    <p class="intro">Most of them are free.</p>
+    <ul class="five">
+      <li><img src="images/icons/finger.svg" alt="" width="84" height="84"><h3>Turn on passkeys</h3><p>Start with your email. It can reset almost everything else.</p></li>
+      <li><img src="images/icons/vault.svg" alt="" width="84" height="84"><h3>Use a password manager</h3><p>Every account gets a different password.</p></li>
+      <li><img src="images/icons/patch.svg" alt="" width="84" height="84"><h3>Install your updates</h3><p>It is the simplest way to close an open door.</p></li>
+      <li><img src="images/icons/backup.svg" alt="" width="84" height="84"><h3>Keep one backup apart</h3><p>Not always connected to your computer. Test that it opens.</p></li>
+      <li><img src="images/icons/bell.svg" alt="" width="84" height="84"><h3>Read security alerts</h3><p>If something feels wrong at work, report it fast.</p></li>
+    </ul>
+    <p class="help">In Australia and need help now? Go to <a href="https://www.cyber.gov.au">cyber.gov.au</a> or <a href="https://www.scamwatch.gov.au">Scamwatch</a>. If money is involved, call your bank first.</p>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap two">
+    <div>
+      <h2>About</h2>
+      <p>Technology can feel complicated. It doesn't have to. Cyber Down Under explains how things work, one idea at a time, with animations you can follow.</p>
+      <p>It is made in Australia, in my own time, to help people learn. It is not tied to any brand.</p>
+      <p class="small">Security content is for education and awareness. Always get permission before you test any system. The views here are my own.</p>
+    </div>
+    <div class="mail">
+      <h3>What should I explain next?</h3>
+      <p>Send me the topic that confuses you most.</p>
+      <p><a class="btn sun" href="mailto:cyberdownunder.yt@gmail.com?subject=Please%20explain%20this">Email me a topic</a></p>
+      <p class="small">cyberdownunder.yt@gmail.com</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span></div></footer>
+<script src="videos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
