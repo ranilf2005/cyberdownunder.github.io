@@ -18,7 +18,7 @@ For a new video, copy a whole `{ ... }` line, change the words, and put its pict
 2. Run `python build_articles.py` in this folder (it needs [pandoc](https://pandoc.org)), or ask Claude to. It rebuilds every article page, the article list, the latest three on the home page, and `sitemap.xml`.
 3. Double-click `Save to GitHub.cmd`.
 
-Never edit `articles/<name>/index.html` by hand, because the next build replaces it. Use made-up names, addresses and IDs in place of real tenant, customer or Cisco-internal details.
+Never edit `articles/<name>/index.html` by hand, because the next build replaces it. Keep articles free of vendor and product names. Use made-up names, addresses and IDs in place of real tenant, customer or Cisco-internal details.
 
 ## Files
 | File | What it is |

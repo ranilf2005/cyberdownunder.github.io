@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode) | Cyber Down Under</title>
+<title>Modern AI Automation: MCP vs SKILL.md / agent.md | Cyber Down Under</title>
 <meta name="description" content="A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.">
 <link rel="canonical" href="https://web.cyberdownunder.com/articles/modern-ai-automation-mcp-skill/">
-<meta property="og:title" content="Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)">
+<meta property="og:title" content="Modern AI Automation: MCP vs SKILL.md / agent.md">
 <meta property="og:description" content="A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.">
 <meta property="og:image" content="https://web.cyberdownunder.com/images/share.jpg">
 <meta property="og:url" content="https://web.cyberdownunder.com/articles/modern-ai-automation-mcp-skill/">
@@ -31,11 +31,11 @@
 <main id="main">
 <article>
 <header class="arthead sky"><div class="wrap arthead-in"><div><p class="meta"><a href="../">Articles</a> / AI and automation</p>
-<h1>Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)</h1><p class="lede">A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.</p>
+<h1>Modern AI Automation: MCP vs SKILL.md / agent.md</h1><p class="lede">A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.</p>
 <p class="by">By Ranil Fernando, <time datetime="2026-04-27">27 April 2026</time>. 4 min read.</p></div>
 <img src="../../images/icons/robot.svg" alt="" width="170" height="170"></div></header>
 <div class="wrap prose">
-<details class="toc"><summary>In this article</summary><ol><li><a href="#-introduction">🎯 Introduction</a></li><li><a href="#-what-is-mcp-model-context-protocol">🧠 What is MCP (Model Context Protocol)?</a></li><li><a href="#-what-is-skillmd--agentmd-opencode-style">🧠 What is SKILL.md / agent.md (OpenCode Style)?</a></li><li><a href="#️-mcp-vs-skillmd--core-comparison">⚖️ MCP vs SKILL.md — Core Comparison</a></li><li><a href="#-token-usage-comparison-critical">💰 Token Usage Comparison (CRITICAL)</a></li><li><a href="#-visualizing-the-difference">📊 Visualizing the Difference</a></li><li><a href="#-real-world-example">🧪 Real-World Example</a></li><li><a href="#️-key-limitations">⚠️ Key Limitations</a></li><li><a href="#-when-to-use-what">🧠 When to Use What?</a></li><li><a href="#️-recommended-architecture-best-practice">🏗️ Recommended Architecture (Best Practice)</a></li><li><a href="#-my-recommendation-from-real-experience">🚀 My Recommendation (From Real Experience)</a></li><li><a href="#-key-takeaways">🔥 Key Takeaways</a></li><li><a href="#-conclusion">🏁 Conclusion</a></li></ol></details>
+<details class="toc"><summary>In this article</summary><ol><li><a href="#-introduction">🎯 Introduction</a></li><li><a href="#-what-is-mcp-model-context-protocol">🧠 What is MCP (Model Context Protocol)?</a></li><li><a href="#-what-is-skillmd--agentmd">🧠 What is SKILL.md / agent.md?</a></li><li><a href="#️-mcp-vs-skillmd--core-comparison">⚖️ MCP vs SKILL.md — Core Comparison</a></li><li><a href="#-token-usage-comparison-critical">💰 Token Usage Comparison (CRITICAL)</a></li><li><a href="#-visualizing-the-difference">📊 Visualizing the Difference</a></li><li><a href="#-real-world-example">🧪 Real-World Example</a></li><li><a href="#️-key-limitations">⚠️ Key Limitations</a></li><li><a href="#-when-to-use-what">🧠 When to Use What?</a></li><li><a href="#️-recommended-architecture-best-practice">🏗️ Recommended Architecture (Best Practice)</a></li><li><a href="#-my-recommendation-from-real-experience">🚀 My Recommendation (From Real Experience)</a></li><li><a href="#-key-takeaways">🔥 Key Takeaways</a></li><li><a href="#-conclusion">🏁 Conclusion</a></li></ol></details>
 <blockquote>
 <p>A practical comparison for network &amp; security automation engineers.</p>
 </blockquote>
@@ -44,9 +44,9 @@
 <p>Two emerging patterns are gaining traction:</p>
 <ul>
 <li><strong>Model Context Protocol (MCP)</strong> → Tool-driven, structured AI integration.</li>
-<li><strong>SKILL.md / agent.md (OpenCode-style agents)</strong> → Prompt-driven, instruction-based AI behavior.</li>
+<li><strong>SKILL.md / agent.md agents</strong> → Prompt-driven, instruction-based AI behavior.</li>
 </ul>
-<p>If you're building AI-driven automation platforms (e.g., pyATS + Cisco + APIs + LLMs), choosing the right approach is critical for:</p>
+<p>If you're building AI-driven automation platforms (e.g., test frameworks + network devices + APIs + LLMs), choosing the right approach is critical for:</p>
 <ul>
 <li>Scalability</li>
 <li>Cost (token usage)</li>
@@ -66,8 +66,8 @@
 <p>Instead of prompting the model to "figure things out," you expose tools like:</p>
 <ul>
 <li>Python functions</li>
-<li>APIs (Cisco FMC, SD-WAN, DNA-C)</li>
-<li>Automation frameworks (pyATS)</li>
+<li>APIs (firewall managers, SD-WAN, network controllers)</li>
+<li>Automation and testing frameworks</li>
 </ul>
 <h3 id="-how-mcp-works">🔧 How MCP Works</h3>
 <ol type="1">
@@ -77,7 +77,7 @@
 <li>Tool executes (Python/API).</li>
 <li>Result is returned to the user.</li>
 </ol>
-<h2 id="-what-is-skillmd--agentmd-opencode-style">🧠 What is SKILL.md / agent.md (OpenCode Style)?</h2>
+<h2 id="-what-is-skillmd--agentmd">🧠 What is SKILL.md / agent.md?</h2>
 <p>This is a <strong>prompt-engineering-based</strong> approach.</p>
 <p>You define:</p>
 <ul>
@@ -231,7 +231,7 @@ Execution Result</code></pre>
 <h3 id="-mcp-approach">🔹 MCP Approach</h3>
 <p>LLM:</p>
 <ul>
-<li>Calls <code>run_pyats_health_check()</code></li>
+<li>Calls <code>run_network_health_check()</code></li>
 <li>Calls <code>fix_firewall_policy()</code></li>
 </ul>
 <p>Result:</p>
@@ -258,8 +258,8 @@ Execution Result</code></pre>
 <h3 id="-use-mcp-when">✅ Use MCP when:</h3>
 <ul>
 <li>Building production systems</li>
-<li>Integrating with Cisco APIs (FMC, SD-WAN)</li>
-<li>Using pyATS / automation frameworks</li>
+<li>Integrating with network and security APIs (firewalls, SD-WAN)</li>
+<li>Using automation and testing frameworks</li>
 <li>Cost optimization matters</li>
 <li>Accuracy is critical</li>
 </ul>
@@ -276,14 +276,14 @@ Execution Result</code></pre>
    ↓
 MCP (Tool Orchestration Layer)
    ↓
-Python / APIs / pyATS / Cisco Platforms</code></pre>
+Python / APIs / Test Frameworks / Network Platforms</code></pre>
 <p>Optional:</p>
 <ul>
 <li><code>SKILL.md</code> for the guidance layer</li>
 <li>MCP for execution</li>
 </ul>
 <h2 id="-my-recommendation-from-real-experience">🚀 My Recommendation (From Real Experience)</h2>
-<p>Based on real-world automation (Cisco + AI + MCP):</p>
+<p>Based on real-world automation (networking + AI + MCP):</p>
 <blockquote>
 <p><strong>MCP is the future for production AI systems.</strong></p>
 </blockquote>
@@ -309,14 +309,14 @@ Python / APIs / pyATS / Cisco Platforms</code></pre>
 <p>If you're building:</p>
 <ul>
 <li>Network automation platforms</li>
-<li>Security automation (FMC, FTD, SIEM)</li>
+<li>Security automation (firewalls, SIEM)</li>
 <li>AI-driven operations</li>
 </ul>
 <p>…then <strong>MCP should be your foundation</strong>.</p>
 
 <p class="note">For education only. Always get permission before you test any system. The views are my own. First published on <a href="https://blog.ranilfernando.com/posts/modern-ai--automation-mcp-skill/">blog.ranilfernando.com</a>.</p>
 </div></article>
-<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/ai-llm-network-automation-deep-dive/"><span class="band sky"><img src="../../images/icons/atom.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">27 November 2025, 12 min read</span><h3>AI/LLM-Driven Network Automation with Natural Language (Deep Dive)</h3><span class="sum">From Copilot chat to real Cisco devices using MCP, pyATS, and CML — a practical architecture and lab guide.</span></span></a><a class="card art" href="../../articles/cisco-automation-lab/"><span class="band sky"><img src="../../images/icons/tools.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">26 September 2025, 1 min read</span><h3>Building a Practical Cisco Automation Lab</h3><span class="sum">A practical starting point for building a Cisco automation lab using Git, APIs, pyATS, Ansible, and CI/CD.</span></span></a><a class="card art" href="../../articles/cdfmc-automation-using-ansible/"><span class="band orange"><img src="../../images/icons/wall.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">29 April 2026, 7 min read</span><h3>Automating Cisco Cloud-Delivered FMC (cdFMC) with Ansible</h3><span class="sum">A practical, end-to-end walkthrough for connecting to Cisco&#x27;s Cloud-Delivered Firewall Management Center (cdFMC) using REST APIs and Ansible — from generating an API token to running your first playbook.</span></span></a></div></div></section>
+<section class="more"><div class="wrap"><h2 class="sub">Read next</h2><div class="grid"><a class="card art" href="../../articles/mcp-server-security-framework/"><span class="band mint"><img src="../../images/icons/server.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">2 May 2025, 5 min read</span><h3>Before You Ship an MCP Server: A Security Framework for Agentic AI Integrations</h3><span class="sum">A practical framework for evaluating and hardening MCP servers before production.</span></span></a><a class="card art" href="../../articles/zero-trust-telecom-networks-playbook/"><span class="band mint"><img src="../../images/icons/tower.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">25 April 2025, 6 min read</span><h3>Operationalizing Zero Trust in Telecom Networks: A Practical Playbook for 5G, SD-WAN, and Hybrid Cloud</h3><span class="sum">A practical operations-first approach to Zero Trust for telecom networks.</span></span></a><a class="card art" href="../../articles/ethical-hacker-journey/"><span class="band sun"><img src="../../images/icons/key.svg" alt="" width="84" height="84" loading="lazy"></span><span class="body"><span class="meta">17 July 2023, 7 min read</span><h3>Journey to Becoming an Ethical Hacker and Penetration Tester</h3><span class="sum">A practical roadmap to becoming an ethical hacker, covering fundamentals, tools, certifications, and real-world skills.</span></span></a></div></div></section>
 </main>
 <footer><div class="wrap"><img src="../../images/logo.svg" alt="" width="36" height="36"> <span>Cyber Down Under. Technology, explained clearly.</span><nav aria-label="More"><a href="../../articles/">All articles</a><a href="../../#videos">Videos</a><a href="../../#contact">Follow and contact</a></nav></div></footer>
 <script src="../../articles/articles.js"></script>

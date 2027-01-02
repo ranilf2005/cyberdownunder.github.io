@@ -1,5 +1,5 @@
 ---
-title: Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)
+title: Modern AI Automation: MCP vs SKILL.md / agent.md
 date: 2026-04-27
 description: A practical comparison of Model Context Protocol (MCP) and SKILL.md / agent.md prompt-based agents for network and security automation engineers.
 topic: AI and automation
@@ -7,7 +7,7 @@ icon: robot
 first_published: https://blog.ranilfernando.com/posts/modern-ai--automation-mcp-skill/
 ---
 
-# 🤖 Modern AI Automation: MCP vs SKILL.md / agent.md (OpenCode)
+# 🤖 Modern AI Automation: MCP vs SKILL.md / agent.md
 
 > A practical comparison for network & security automation engineers.
 
@@ -18,9 +18,9 @@ As AI and Large Language Models (LLMs) evolve, the way we integrate them into re
 Two emerging patterns are gaining traction:
 
 - **Model Context Protocol (MCP)** → Tool-driven, structured AI integration.
-- **SKILL.md / agent.md (OpenCode-style agents)** → Prompt-driven, instruction-based AI behavior.
+- **SKILL.md / agent.md agents** → Prompt-driven, instruction-based AI behavior.
 
-If you're building AI-driven automation platforms (e.g., pyATS + Cisco + APIs + LLMs), choosing the right approach is critical for:
+If you're building AI-driven automation platforms (e.g., test frameworks + network devices + APIs + LLMs), choosing the right approach is critical for:
 
 - Scalability
 - Cost (token usage)
@@ -42,8 +42,8 @@ In this blog, I'll break down:
 Instead of prompting the model to "figure things out," you expose tools like:
 
 - Python functions
-- APIs (Cisco FMC, SD-WAN, DNA-C)
-- Automation frameworks (pyATS)
+- APIs (firewall managers, SD-WAN, network controllers)
+- Automation and testing frameworks
 
 ### 🔧 How MCP Works
 
@@ -53,7 +53,7 @@ Instead of prompting the model to "figure things out," you expose tools like:
 4. Tool executes (Python/API).
 5. Result is returned to the user.
 
-## 🧠 What is SKILL.md / agent.md (OpenCode Style)?
+## 🧠 What is SKILL.md / agent.md?
 
 This is a **prompt-engineering-based** approach.
 
@@ -182,7 +182,7 @@ LLM must:
 
 LLM:
 
-- Calls `run_pyats_health_check()`
+- Calls `run_network_health_check()`
 - Calls `fix_firewall_policy()`
 
 Result:
@@ -211,8 +211,8 @@ Result:
 ### ✅ Use MCP when:
 
 - Building production systems
-- Integrating with Cisco APIs (FMC, SD-WAN)
-- Using pyATS / automation frameworks
+- Integrating with network and security APIs (firewalls, SD-WAN)
+- Using automation and testing frameworks
 - Cost optimization matters
 - Accuracy is critical
 
@@ -232,7 +232,7 @@ LLM (Chat Interface)
    ↓
 MCP (Tool Orchestration Layer)
    ↓
-Python / APIs / pyATS / Cisco Platforms
+Python / APIs / Test Frameworks / Network Platforms
 ```
 
 Optional:
@@ -242,7 +242,7 @@ Optional:
 
 ## 🚀 My Recommendation (From Real Experience)
 
-Based on real-world automation (Cisco + AI + MCP):
+Based on real-world automation (networking + AI + MCP):
 
 > **MCP is the future for production AI systems.**
 
@@ -269,7 +269,7 @@ As AI evolves, the shift is clear:
 If you're building:
 
 - Network automation platforms
-- Security automation (FMC, FTD, SIEM)
+- Security automation (firewalls, SIEM)
 - AI-driven operations
 
 …then **MCP should be your foundation**.

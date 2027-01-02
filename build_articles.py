@@ -102,11 +102,13 @@ def main():
     key = lambda t: re.sub(r"\W+", "-", t.lower())
     groups = [(t, [a for a in arts if a["topic"] == t]) for t in TOPICS]
     groups = [g for g in groups if g[1]]
-    jump = "".join(f'<a class="chip" href="#{key(t)}">{t}</a>' for t, _ in groups)
+    jump = '<nav class="jump" aria-label="Topics">' + "".join(f'<a class="chip" href="#{key(t)}">{t}</a>' for t, _ in groups) + "</nav>"
     lists = "".join(f'<section id="{key(t)}" class="group"><h2 class="sub">{t}</h2><div class="grid">{"".join(card(a, "../") for a in g)}</div></section>' for t, g in groups)
-    desc = "Hands-on guides and career roadmaps on firewalls, network automation, AI and security design."
-    idx = f"""<header class="arthead violet"><div class="wrap"><h1>Articles</h1><p class="lede">{desc}</p><nav class="jump" aria-label="Topics">{jump}</nav></div></header>
-<div class="wrap groups">{lists}<p class="note">Written by {AUTHOR}. Some articles cover Cisco products. The views are my own, and this is not an official Cisco site.</p></div>"""
+    if len(arts) < 7:  # a short list reads better without topic headings
+        jump, lists = "", '<div class="grid pair">' + "".join(card(a, "../", "h2") for a in arts) + "</div>"
+    desc = "Practical guides on AI automation, security design and cybersecurity careers."
+    idx = f"""<header class="arthead violet"><div class="wrap"><h1>Articles</h1><p class="lede">{desc}</p>{jump}</div></header>
+<div class="wrap groups">{lists}<p class="note">Written by {AUTHOR}. The views are my own.</p></div>"""
     (ROOT / "articles/index.html").write_text(page("Articles", desc, "articles/", "../", idx), encoding="utf-8", newline="\n")
     home = ROOT / "index.html"
     t = home.read_text(encoding="utf-8")

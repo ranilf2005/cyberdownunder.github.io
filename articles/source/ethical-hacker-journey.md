@@ -40,8 +40,8 @@ To become a proficient hacker, you must develop foundational skills. Here's a br
 
 Understanding essential IT skills is crucial, including computer theory/concepts and building and troubleshooting computers and systems. For beginners, I recommend:
 
-- The **CompTIA A+, Network+, Security+** certification
-- **Professor Messer's** courses cover hardware and software knowledge
+- An **entry-level certification** in IT support, networking or security
+- **Free online video courses** that cover hardware and software knowledge
 
 With these skills, you'll be ready to advance in ethical hacking or penetration testing. Stay curious, keep learning, and enjoy the journey!
 
@@ -49,14 +49,14 @@ With these skills, you'll be ready to advance in ethical hacking or penetration 
 
 Networking is essential for penetration testing. Key concepts to understand include the OSI model, ports/protocols and services, IP/CIDR notation, and the TCP three-way handshake. If these are unfamiliar, consider enhancing your networking skills, particularly through the following recommended resources:
 
-- **Cisco Networking Academy – Packet Tracer:** A free simulation tool that provides hands-on experience in network configuration and troubleshooting. Explore Packet Tracer at <https://www.netacad.com/courses/packet-tracer>.
-- **Cisco Certified Network Administration (CCNA):** A comprehensive Udemy course with detailed lectures and labs.
-- **CompTIA A+, Network+, Security+** certifications.
-- **Professor Messer's** courses cover hardware and software knowledge.
+- **A network simulator:** A free simulation tool provides hands-on experience in network configuration and troubleshooting.
+- **An associate-level networking course:** Look for one with detailed lectures and labs.
+- **Entry-level certifications** in IT support, networking and security.
+- **Free online video courses** that cover hardware and software knowledge.
 
-This beginner-friendly course covers networking essentials and is an excellent introduction without financial investment. For better relevance, opt for the newer version.
+A beginner-friendly course that covers networking essentials is an excellent introduction without financial investment. For better relevance, opt for the newest version.
 
-For those with some networking experience and knowledge, consider starting with the Network+ certification before pursuing vendor-specific courses.
+For those with some networking experience and knowledge, consider starting with a vendor-neutral networking certification before pursuing vendor-specific courses.
 
 ### Unix/Linux Skills
 
@@ -73,30 +73,27 @@ In cybersecurity, understanding code is vital, even if you're not aiming to be a
 
 **Python** is the ideal starting point due to its user-friendly syntax and broad use. Focus on Python 3, as Python 2 is outdated. Here are some resources to get started:
 
-- [FreeCodeCamp](https://www.freecodecamp.org) – A project-based platform offering interactive coding challenges in Python.
-- [Codecademy](https://www.codecademy.com) – Structured lessons with guided exercises to build foundational Python skills.
+- **Project-based platforms** – Interactive coding challenges in Python.
+- **Structured online lessons** – Guided exercises to build foundational Python skills.
 
 ### Cyber and Information Security Skills
 
-Before pursuing a career in cybersecurity, establishing a strong foundation in security concepts is essential. One key certification to consider early on is **CompTIA Security+**, which covers core principles like cryptography and incident response, similar to "Network++."
+Before pursuing a career in cybersecurity, establishing a strong foundation in security concepts is essential. One key step to consider early on is an **entry-level security certification**, which covers core principles like cryptography and incident response.
 
-Understanding security fundamentals paves the way for entry-level roles like **SOC Analyst**. Here are top resources for Security+ preparation:
+Understanding security fundamentals paves the way for entry-level roles like **SOC Analyst**. To prepare for an entry-level security certification, look for:
 
-- **Professor Messer's Security+ Course:** A comprehensive video series on exam objectives, covering topics such as network security and incident response.
-- Check it out: <https://www.professormesser.com/security-plus/sy0-601/sy0-601-security-plus-course/>
+- **A free video course:** A comprehensive series on exam objectives, covering topics such as network security and incident response.
 
 ## Learning Ethical Hacking Basics
 
-With a foundation established, explore ethical hacking through the following resources. This course combines skills like Linux and Python with real-world hacking scenarios.
+With a foundation established, explore ethical hacking through the following resources. They combine skills like Linux and Python with real-world hacking scenarios.
 
 Practice hacking on intentionally vulnerable machines designed for learning, via:
 
-- **Cisco Certified Ethical Hacking** – Covers basic to advanced theoretical and practical knowledge.
-- **TryHackMe** – Offers beginner-friendly labs on hacking techniques.
-- **VulnHub** – Downloadable machines for offline practice.
-- **Hack The Box** – More challenging, for intermediate users to refine their skills.
-  - <https://www.youtube.com/@ippsec>
-  - <https://0xdf.gitlab.io/>
+- **Ethical hacking courses** – Cover basic to advanced theoretical and practical knowledge.
+- **Guided online labs** – Beginner-friendly practice on hacking techniques.
+- **Downloadable vulnerable machines** – For offline practice.
+- **Challenge labs** – More challenging, for intermediate users to refine their skills. Published walkthroughs show how others solved them.
 
 Consider participating in live **Capture the Flag (CTF)** events to further enhance your skills.
 
@@ -108,22 +105,21 @@ Once comfortable with hacking fundamentals, explore advanced topics, especially 
 
 This area is highly in-demand, with many bug bounty programs focusing on app vulnerabilities. If you want to be a penetration tester, mastering application hacking is key. Here are some great free resources:
 
-- **PortSwigger Web Security Academy** – Labs and tutorials on web security.
+- **Web security labs** – Free labs and tutorials on web security.
   - OWASP testing guide covers most of the web test cases: <https://owasp.org/www-project-web-security-testing-guide/v42/>
   - For mobile: <https://mas.owasp.org/MASTG/>
-- **Hacker101** – Free online training on web application security.
-- **Bugcrowd University** – Educational content for aspiring bug bounty hunters.
-- **PentesterLab** – Hands-on web security learning through practical challenges.
+- **Bug bounty platforms** – Many publish free training and educational content for aspiring bug bounty hunters.
+- **Hands-on exercises** – Web security learning through practical challenges.
 
 ### Cyber Offence and Defense Skills
 
 - Incident response (IR), Security Operation Centre (SOC), blue, red, and purple teaming.
-- Cloud platform security (AWS, Azure, GCP).
+- Cloud platform security.
 - Application security (containers, CI/CD pipelines, Kubernetes, secure architecture review, and threat modelling).
 
 ### Bug Bounty
 
-Essentials of web application hacking and bug bounty programs. It emphasizes finding and reporting vulnerabilities and includes tools like **Burp Suite**.
+Essentials of web application hacking and bug bounty programs. It emphasizes finding and reporting vulnerabilities and includes tools like **web proxies**.
 
 ### Web Hacking
 
@@ -147,23 +143,23 @@ Secure mobile apps by identifying vulnerabilities on Android and iOS platforms.
 
 Due to its accessibility, wireless hacking is often the starting point for many aspiring hackers. You can quickly learn to hack WPA2 Personal networks with the right tools and resources. While WPA2 Enterprise is more complex, tutorials are also available to help with that.
 
-- Offensive Security has a certification for wireless hacking: <https://www.offsec.com/courses/pen-210/>
+- Specialist certifications for wireless hacking are also available.
 
 ### Privilege Escalation
 
 Escalation of privilege is a common challenge for new hackers. It's essential to learn how to gain admin or root access for both Windows and Linux privilege escalation.
 
-You should also familiarize yourself with the OWASP project, particularly the **OWASP Top 10** vulnerabilities and the **OWASP Web Security Testing Guide**. Reviewing bug bounty write-ups on platforms like **HackerOne** can provide insights into real-world vulnerabilities.
+You should also familiarize yourself with the OWASP project, particularly the **OWASP Top 10** vulnerabilities and the **OWASP Web Security Testing Guide**. Reviewing bug bounty write-ups on bug bounty platforms can provide insights into real-world vulnerabilities.
 
-Additionally, search for a free beginner course on YouTube.
+Additionally, search for a free beginner course online.
 
 ## Certifications
 
-Certifications can enhance your job prospects in hacking. Here's a list of top entry-level certifications — research each option to find what aligns with your career goals.
+Certifications can enhance your job prospects in hacking. Here are the main types — research each option to find what aligns with your career goals.
 
-- Cisco CCNA, Certified Ethical Hacker
-- EC-Council (CEH)
-- Offensive Security (OSCP, OSCE)
+- Associate-level networking certifications
+- Ethical hacking certifications
+- Hands-on penetration testing certifications, with a practical exam
 
 ## Conclusion
 

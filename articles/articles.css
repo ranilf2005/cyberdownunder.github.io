@@ -29,3 +29,5 @@ th{font-weight:800;background:var(--sun);border-bottom:3px solid var(--ink)}tr:l
 .note{margin:44px 0 0;font-size:.9688rem;font-weight:600}
 .more{background:#E4DCFF;border-top:var(--b);padding:44px 0 72px}.more .sub{margin-top:0}
 @media(max-width:920px){.arthead-in{grid-template-columns:1fr}.arthead-in>img{display:none}}
+.pair{grid-template-columns:1fr 1fr}.art h2{font-size:1.5rem;line-height:1.2;margin:.4em 0 .5em}.groups .pair{margin-top:44px}
+@media(max-width:640px){.pair{grid-template-columns:1fr}}
